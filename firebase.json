@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "group6-mda20028",
+    "site": "mda20028-group6",
     "public": ".",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"]
   }
