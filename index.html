@@ -1,0 +1,4849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FINDUni — Know Yourself • Choose Well • Go Further</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 31v18c8-1.5 16 1 22 6V37c-6-5-14-7.5-22-6z' fill='none' stroke='%237C3FC7' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M56 31v18c-8-1.5-16 1-22 6V37c6-5 14-7.5 22-6z' fill='none' stroke='%237C3FC7' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M32 56c-1.5-11 2-20 8-26 4-4 8-8 11-14-2 8-5 14-9 19-5 6-8 12-10 21z' fill='%23F6B918'/%3E%3Ccircle cx='33' cy='21' r='5' fill='%237C3FC7'/%3E%3Cpolygon points='21,14 33,8 44,13 32,19' fill='%237C3FC7'/%3E%3Cpath d='M22 15v9' stroke='%23F6B918' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpolygon points='51,6 52.8,10 57,10.5 53.8,13.4 54.6,17.5 51,15.5 47.4,17.5 48.2,13.4 45,10.5 49.2,10' fill='%23F6B918'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #F8F8FC;
+      --purple: #6C53E6;
+      --purple-hover: #5A41D4;
+      --purple-soft: #EFEBFD;
+      --purple-tint: #F6F4FE;
+      --purple-border: #DAD4FA;
+      --yellow: #F5CA43;
+      --yellow-hover: #E7BA2C;
+      --yellow-soft: #FEF5D4;
+      --blob-lavender: #EAE7FD;
+      --blob-yellow: #FDF0BF;
+      --text-primary: #181826;
+      --text-secondary: #5B5E70;
+      --text-muted: #84879A;
+      --border-light: #E8EAF2;
+      --border-control: #DCDFE9;
+      --shadow-card: 0 4px 18px rgba(24, 24, 38, 0.045);
+      --shadow-float: 0 12px 32px rgba(108, 83, 230, 0.11);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --nav-height: 68px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #ECEEF5;
+    }
+
+    .navbar-inner {
+      max-width: 1160px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-left-spacer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .brand-emblem {
+      width: 38px;
+      height: 36px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-text-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .brand-wordmark {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+    }
+
+    .brand-find {
+      color: #7C3FC7;
+    }
+
+    .brand-uni {
+      color: #F6B918;
+    }
+
+    .brand-tagline {
+      font-size: 6.2px;
+      font-weight: 700;
+      letter-spacing: 0.085em;
+      color: #7C3FC7;
+      text-transform: uppercase;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 2px;
+      transition: color 0.15s ease;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: var(--purple);
+    }
+
+    .nav-link.active {
+      color: var(--purple);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      position: relative;
+    }
+
+    .btn-nav-signin {
+      padding: 8px 18px;
+      border-radius: 9px;
+      border: 1px solid var(--border-control);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-nav-signin:hover,
+    .btn-nav-signin.active {
+      border-color: var(--purple-border);
+      background: var(--purple-tint);
+      color: var(--purple);
+    }
+
+    .btn-nav-taketest {
+      padding: 8px 18px;
+      border-radius: 9px;
+      background: var(--yellow);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.15s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn-nav-taketest:hover {
+      background: var(--yellow-hover);
+      transform: translateY(-1px);
+    }
+
+    /* User Dropdown Pill */
+    .user-pill-wrap {
+      position: relative;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px 5px 6px;
+      border-radius: 999px;
+      background: #F6F5FE;
+      border: 1px solid #E3DFFA;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .user-pill:hover {
+      background: var(--purple-soft);
+      border-color: var(--purple-border);
+    }
+
+    .user-avatar-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--purple-soft);
+      color: var(--purple);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .user-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 230px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      box-shadow: 0 14px 36px rgba(24, 24, 38, 0.12);
+      padding: 8px;
+      display: none;
+      z-index: 200;
+    }
+
+    .user-dropdown.open {
+      display: block;
+    }
+
+    .user-dropdown-header {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 6px;
+    }
+
+    .user-dropdown-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .user-dropdown-email {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .user-dropdown-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-align: left;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .user-dropdown-item:hover {
+      background: var(--purple-tint);
+      color: var(--purple);
+    }
+
+    .user-dropdown-item.danger:hover {
+      background: #FEF2F2;
+      color: #DC2626;
+    }
+
+    .dropdown-count {
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--purple-soft);
+      color: var(--purple);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--border-control);
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-light);
+      padding: 14px 20px 18px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .mobile-drawer-links .nav-link {
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .mobile-drawer-links .nav-link.active {
+      background: var(--purple-tint);
+    }
+
+    /* ================= PAGE SHELL & BLOBS ================= */
+    .app-main {
+      position: relative;
+      min-height: calc(100vh - var(--nav-height));
+      overflow: hidden;
+    }
+
+    .page-view {
+      display: none;
+      position: relative;
+      min-height: calc(100vh - var(--nav-height));
+      padding: 46px 0 68px;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    .blob-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ================= SHARED TYPOGRAPHY & BUTTONS ================= */
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 14px;
+    }
+
+    .btn-primary-yellow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      background: var(--yellow);
+      color: var(--text-primary);
+      font-size: 14.5px;
+      font-weight: 700;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-primary-yellow:hover {
+      background: var(--yellow-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-purple {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--purple-border);
+      color: var(--purple);
+      font-size: 14.5px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-outline-purple:hover {
+      background: var(--purple-tint);
+      border-color: var(--purple);
+    }
+
+    .btn-outline-neutral {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-control);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-outline-neutral:hover {
+      border-color: var(--purple-border);
+      background: var(--purple-tint);
+      color: var(--purple);
+    }
+
+    .btn-outline-card {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 9px;
+      background: #FFFFFF;
+      border: 1px solid #DCD8FA;
+      color: var(--purple);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-outline-card:hover {
+      background: #F5F3FE;
+      border-color: var(--purple);
+    }
+
+    /* ================= SCREEN 01: HOME ================= */
+    #view-home .blob-home-lavender {
+      width: 470px;
+      height: 470px;
+      background: var(--blob-lavender);
+      top: -10px;
+      right: 4%;
+    }
+
+    #view-home .blob-home-yellow-top {
+      width: 110px;
+      height: 110px;
+      background: var(--blob-yellow);
+      top: 10px;
+      right: 12%;
+    }
+
+    #view-home .blob-home-yellow-bottom {
+      width: 260px;
+      height: 260px;
+      background: #FEF7DC;
+      bottom: -90px;
+      left: -60px;
+    }
+
+    .home-hero {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      align-items: center;
+      gap: 44px;
+      padding-top: 12px;
+      padding-bottom: 52px;
+    }
+
+    .home-title {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+    }
+
+    .home-subtitle {
+      font-size: 16px;
+      line-height: 1.62;
+      color: var(--text-secondary);
+      max-width: 440px;
+      margin-bottom: 28px;
+    }
+
+    .home-cta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Floating Preview Cards */
+    .home-visual-stage {
+      position: relative;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-card-quiz {
+      position: relative;
+      z-index: 2;
+      width: 295px;
+      background: #FFFFFF;
+      border: 1px solid #ECECF4;
+      border-radius: 18px;
+      padding: 20px 20px 22px;
+      box-shadow: 0 14px 34px rgba(24, 24, 38, 0.08);
+      transform: translate(-54px, -12px) rotate(-2deg);
+      transition: transform 0.25s ease;
+    }
+
+    .preview-card-quiz:hover {
+      transform: translate(-54px, -16px) rotate(-0.5deg);
+    }
+
+    .preview-quiz-step {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .preview-quiz-q {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: center;
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    .preview-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .preview-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid #ECEEF5;
+      background: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .preview-option:hover {
+      border-color: var(--purple-border);
+    }
+
+    .preview-option.selected {
+      background: #F4F2FE;
+      border-color: #DCD4FC;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .radio-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1.5px solid #C8CCE0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .preview-option.selected .radio-dot {
+      border-color: var(--purple);
+      background: var(--purple);
+    }
+
+    .preview-option.selected .radio-dot::after {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+
+    .preview-card-rec {
+      position: relative;
+      z-index: 1;
+      width: 245px;
+      background: #FFFFFF;
+      border: 1px solid #ECECF4;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(24, 24, 38, 0.07);
+      transform: translate(118px, 44px) rotate(1.8deg);
+      margin-left: -175px;
+      transition: transform 0.25s ease;
+    }
+
+    .preview-card-rec:hover {
+      transform: translate(118px, 38px) rotate(0.5deg);
+    }
+
+    .preview-rec-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .preview-rec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .preview-rec-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: #FAFAFE;
+      border: 1px solid #EFEFF6;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .preview-rec-item:hover {
+      background: var(--purple-tint);
+      border-color: var(--purple-border);
+    }
+
+    .preview-rec-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .preview-rec-label {
+      flex: 1;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .preview-rec-chevron {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Bottom 3-step cards */
+    .home-steps-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .home-step-card {
+      flex: 1;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      text-align: left;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .home-step-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--purple-border);
+    }
+
+    .step-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .step-card-desc {
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: var(--text-secondary);
+    }
+
+    .home-step-arrow {
+      color: #A5A8BA;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= SCREEN 02: SIGN IN ================= */
+    #view-signin .blob-signin-lavender {
+      width: 400px;
+      height: 400px;
+      background: #ECE9FD;
+      bottom: -110px;
+      left: -40px;
+    }
+
+    #view-signin .blob-signin-yellow {
+      width: 310px;
+      height: 310px;
+      background: #FEF3C8;
+      bottom: -40px;
+      right: 4%;
+    }
+
+    .signin-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      align-items: center;
+      gap: 56px;
+      padding-top: 18px;
+    }
+
+    .signin-title {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .signin-subtitle {
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 430px;
+      margin-bottom: 28px;
+    }
+
+    .signin-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      gap: 18px;
+      max-width: 420px;
+      margin-bottom: 38px;
+    }
+
+    .signin-highlight-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      line-height: 1.25;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .signin-highlight-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .signin-new-here {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .link-purple {
+      color: var(--purple);
+      font-weight: 600;
+    }
+
+    .link-purple:hover {
+      text-decoration: underline;
+    }
+
+    .auth-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 28px 30px;
+      box-shadow: 0 12px 34px rgba(24, 24, 38, 0.065);
+      max-width: 430px;
+      width: 100%;
+      margin-left: auto;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon-left {
+      position: absolute;
+      left: 13px;
+      color: var(--text-muted);
+      display: inline-flex;
+      pointer-events: none;
+    }
+
+    .form-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 38px 0 40px;
+      border: 1px solid var(--border-control);
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      background: #FFFFFF;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-input::placeholder {
+      color: #A2A6B8;
+    }
+
+    .form-input:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(108, 83, 230, 0.12);
+    }
+
+    .input-toggle-eye {
+      position: absolute;
+      right: 12px;
+      color: var(--text-muted);
+      display: inline-flex;
+      padding: 4px;
+    }
+
+    .input-toggle-eye:hover {
+      color: var(--text-primary);
+    }
+
+    .form-row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 0 18px;
+      font-size: 12.5px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .checkbox-label input {
+      accent-color: var(--purple);
+      width: 14px;
+      height: 14px;
+    }
+
+    .btn-full-yellow {
+      width: 100%;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--yellow);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.15s ease;
+    }
+
+    .btn-full-yellow:hover {
+      background: var(--yellow-hover);
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-light);
+    }
+
+    .btn-social {
+      width: 100%;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-control);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-social:hover {
+      background: #FAFBFD;
+      border-color: #C9CDE0;
+    }
+
+    .auth-card-footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    /* ================= SCREEN 03: PERSONALITY TEST ================= */
+    #view-test .blob-test-left {
+      width: 390px;
+      height: 390px;
+      background: #ECE9FD;
+      bottom: -140px;
+      left: -80px;
+    }
+
+    #view-test .blob-test-right {
+      width: 330px;
+      height: 330px;
+      background: #F4F1FE;
+      bottom: -110px;
+      right: -60px;
+    }
+
+    .test-center-wrap {
+      max-width: 720px;
+      margin: 34px auto 0;
+      text-align: center;
+    }
+
+    .test-title {
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .test-subtitle {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto 24px;
+    }
+
+    .test-info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 22px;
+      border-radius: 11px;
+      background: #F6F5FE;
+      border: 1px solid #E3DFFB;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      margin-bottom: 34px;
+    }
+
+    .test-info-pill svg {
+      color: var(--purple);
+      flex-shrink: 0;
+    }
+
+    .test-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 680px;
+      margin: 0 auto 34px;
+    }
+
+    .test-stat-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+    }
+
+    .test-stat-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .test-stat-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .btn-take-test-lg {
+      min-width: 215px;
+      height: 46px;
+      padding: 0 32px;
+      border-radius: 11px;
+      background: var(--yellow);
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(245, 202, 67, 0.2);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-take-test-lg:hover {
+      background: var(--yellow-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Interactive Quiz Runner */
+    .quiz-runner-card {
+      max-width: 680px;
+      margin: 12px auto 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: var(--shadow-float);
+      text-align: left;
+    }
+
+    .quiz-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .quiz-step-badge {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--purple);
+      background: var(--purple-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .quiz-progress-track {
+      width: 100%;
+      height: 7px;
+      background: #EFEFF6;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--purple);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .quiz-question-text {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      line-height: 1.35;
+    }
+
+    .quiz-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .quiz-option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-light);
+      background: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-option-btn:hover {
+      border-color: var(--purple-border);
+      background: #FAF9FF;
+    }
+
+    .quiz-option-btn.selected {
+      border-color: var(--purple);
+      background: var(--purple-tint);
+      font-weight: 600;
+    }
+
+    .quiz-option-btn .radio-dot {
+      width: 18px;
+      height: 18px;
+    }
+
+    .quiz-option-btn.selected .radio-dot {
+      border-color: var(--purple);
+      background: var(--purple);
+    }
+
+    .quiz-option-btn.selected .radio-dot::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+
+    .quiz-nav-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quiz-result-summary {
+      text-align: center;
+    }
+
+    .quiz-part-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 8px;
+    }
+
+    .quiz-textarea {
+      width: 100%;
+      min-height: 136px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border-control);
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background: #FFFFFF;
+      outline: none;
+      resize: vertical;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .quiz-textarea::placeholder {
+      color: #9EA3B8;
+    }
+
+    .quiz-textarea:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(108, 83, 230, 0.12);
+    }
+
+    .quiz-open-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 8px 0 22px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .quiz-sample-btn {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--purple);
+    }
+
+    .quiz-sample-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* AI Analyzing Card & Report */
+    .ai-analyzing-card {
+      max-width: 560px;
+      margin: 24px auto 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow-float);
+      text-align: center;
+    }
+
+    .ai-pulse-badge {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      animation: aiPulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes aiPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(108, 83, 230, 0.22); }
+      50% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(108, 83, 230, 0); }
+    }
+
+    .ai-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 22px;
+      text-align: left;
+    }
+
+    .ai-step-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #FAFAFE;
+      border: 1px solid var(--border-light);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .ai-step-item.done {
+      background: var(--purple-tint);
+      border-color: var(--purple-border);
+      color: var(--purple);
+    }
+
+    .ai-report-card {
+      max-width: 780px;
+      margin: 12px auto 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: var(--shadow-float);
+      text-align: left;
+    }
+
+    .ai-archetype-banner {
+      background: var(--purple-tint);
+      border: 1px solid var(--purple-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin: 16px 0 20px;
+    }
+
+    .ai-archetype-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--purple);
+      margin-bottom: 6px;
+    }
+
+    .ai-summary-text {
+      font-size: 14px;
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }
+
+    .ai-themes-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 20px;
+    }
+
+    .ai-theme-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--yellow-soft);
+      color: #8A5D00;
+    }
+
+    .ai-insights-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 10px 0 22px;
+    }
+
+    .ai-insight-box {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: #FAFAFE;
+      border: 1px solid var(--border-light);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .ai-insight-box strong {
+      color: var(--text-primary);
+    }
+
+    .ai-top-matches-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 10px 0 24px;
+    }
+
+    .ai-match-mini {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .trait-bars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 22px 0 26px;
+      text-align: left;
+    }
+
+    .trait-bar-box {
+      background: #FAFAFE;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .trait-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .trait-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #E9E8F5;
+      overflow: hidden;
+    }
+
+    .trait-fill {
+      height: 100%;
+      background: var(--purple);
+      border-radius: 999px;
+    }
+
+    /* ================= SCREEN 04: MAJORS ================= */
+    #view-majors .blob-majors-right {
+      width: 390px;
+      height: 390px;
+      background: #EFEBFD;
+      top: -60px;
+      right: -70px;
+    }
+
+    #view-majors .blob-majors-left {
+      width: 320px;
+      height: 320px;
+      background: #FEF6D8;
+      bottom: -100px;
+      left: -80px;
+    }
+
+    .page-header {
+      margin-bottom: 24px;
+    }
+
+    .page-title {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 620px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--purple-border);
+      color: var(--purple);
+    }
+
+    .filter-pill.active {
+      background: var(--purple-soft);
+      border-color: #DCD4FC;
+      color: var(--purple);
+    }
+
+    .sort-select {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-control);
+      background-color: #FFFFFF;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .majors-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .major-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 15px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 1.08fr 1fr auto;
+      align-items: center;
+      gap: 24px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .major-card:hover {
+      border-color: var(--purple-border);
+      transform: translateY(-1px);
+    }
+
+    .major-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .major-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #F1EEFE;
+      color: var(--purple);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .major-icon-box.amber {
+      background: var(--yellow-soft);
+      color: #D49312;
+    }
+
+    .major-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+
+    .major-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .match-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .major-desc {
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--text-secondary);
+    }
+
+    .major-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .major-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .major-meta-line svg {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .major-meta-line strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* ================= SCREEN 05: SCHOOLS ================= */
+    #view-schools .blob-schools-left {
+      width: 340px;
+      height: 340px;
+      background: #FEF6D8;
+      bottom: -90px;
+      left: -80px;
+    }
+
+    #view-schools .blob-schools-right {
+      width: 400px;
+      height: 400px;
+      background: #EFEBFD;
+      bottom: -60px;
+      right: -80px;
+    }
+
+    .school-chips-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .school-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .school-chip:hover {
+      border-color: var(--purple-border);
+      color: var(--purple);
+    }
+
+    .school-chip.active {
+      background: var(--purple-soft);
+      border-color: #DCD4FC;
+      color: var(--purple);
+    }
+
+    .schools-layout {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      align-items: start;
+      gap: 24px;
+    }
+
+    .schools-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .school-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 15px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .school-card:hover {
+      border-color: var(--purple-border);
+      transform: translateY(-1px);
+    }
+
+    .school-card-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .school-crest {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .school-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .school-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .school-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .school-desc {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .sidebar-match-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .sidebar-match-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .criteria-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .criteria-item {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 6px;
+      border-radius: 10px;
+      border: none;
+      border-bottom: 1px solid #F0F1F7;
+      background: #FFFFFF;
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+
+    .criteria-item:last-child {
+      border-bottom: none;
+    }
+
+    .criteria-item:hover,
+    .criteria-item.expanded {
+      background: #FAF9FF;
+    }
+
+    .criteria-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .criteria-icon.amber {
+      background: var(--yellow-soft);
+      color: #D49312;
+    }
+
+    .criteria-body {
+      flex: 1;
+    }
+
+    .criteria-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .criteria-desc {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .criteria-extra {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #DCD4FC;
+      font-size: 11.5px;
+      color: var(--purple);
+      font-weight: 600;
+    }
+
+    .criteria-item.expanded .criteria-extra {
+      display: block;
+    }
+
+    .criteria-chevron {
+      color: var(--text-muted);
+      margin-top: 4px;
+      transition: transform 0.15s ease;
+    }
+
+    .criteria-item.expanded .criteria-chevron {
+      transform: rotate(90deg);
+      color: var(--purple);
+    }
+
+    /* ================= SCREEN 06: STUDENT'S FEEDBACK ================= */
+    #view-feedback .blob-feedback-left {
+      width: 340px;
+      height: 340px;
+      background: #FEF6D8;
+      bottom: -90px;
+      left: -80px;
+    }
+
+    #view-feedback .blob-feedback-right {
+      width: 380px;
+      height: 380px;
+      background: #EFEBFD;
+      bottom: -100px;
+      right: -70px;
+    }
+
+    .feedback-header-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 24px;
+    }
+
+    .feedback-illustration {
+      flex-shrink: 0;
+    }
+
+    .metrics-bar-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 20px 26px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .metric-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      padding: 6px 14px;
+      border-right: 1px solid var(--border-light);
+    }
+
+    .metric-cell:last-child {
+      border-right: none;
+    }
+
+    .metric-rating-box {
+      text-align: center;
+    }
+
+    .metric-score-big {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .metric-score-big span {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .metric-stars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      margin: 5px 0 3px;
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .metric-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .metric-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .metric-label {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .feedback-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .btn-write-review {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      background: var(--yellow);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.15s ease;
+    }
+
+    .btn-write-review:hover {
+      background: var(--yellow-hover);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .review-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .review-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .review-author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .review-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .review-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .review-uni {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .review-rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .review-quote {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .review-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .review-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--purple-tint);
+      color: var(--purple);
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .page-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .page-btn.active {
+      background: var(--purple);
+      color: #FFFFFF;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .page-dots {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 0 4px;
+    }
+
+    /* ================= BONUS VIEW: BLOG ================= */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 26px;
+    }
+
+    .blog-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 15px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .blog-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--purple);
+      background: var(--purple-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .blog-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .blog-excerpt {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 38, 0.42);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 300;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #FFFFFF;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 24px 56px rgba(24, 24, 38, 0.22);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: #F6F6FA;
+      color: var(--text-primary);
+    }
+
+    .modal-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 16px 0 8px;
+    }
+
+    .modal-pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .modal-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--purple-tint);
+      color: var(--purple);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .modal-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .star-picker {
+      display: inline-flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .star-pick-btn {
+      padding: 4px;
+      color: #D7DBE8;
+      transition: transform 0.1s ease;
+    }
+
+    .star-pick-btn.active {
+      color: #F5CA43;
+    }
+
+    .star-pick-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .form-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 12px;
+      border: 1px solid var(--border-control);
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      outline: none;
+      resize: vertical;
+    }
+
+    .form-textarea:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(108, 83, 230, 0.12);
+    }
+
+    .form-input-plain {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 1px solid var(--border-control);
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: var(--text-primary);
+      background-color: #FFFFFF;
+      outline: none;
+    }
+
+    .form-input-plain:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(108, 83, 230, 0.12);
+    }
+
+    /* Toast */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--text-primary);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(24, 24, 38, 0.24);
+      z-index: 400;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1024px) {
+      .home-hero,
+      .signin-grid,
+      .schools-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .auth-card {
+        margin-left: 0;
+        max-width: 100%;
+      }
+
+      .major-card {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .reviews-grid,
+      .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .metrics-bar-card {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .metric-cell {
+        border-right: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .navbar-inner {
+        grid-template-columns: auto 1fr;
+        padding: 0 18px;
+      }
+
+      nav[aria-label="Main navigation"],
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .brand-emblem {
+        width: 30px;
+        height: 28px;
+      }
+
+      .brand-wordmark {
+        font-size: 18px;
+      }
+
+      .brand-tagline {
+        display: none;
+      }
+
+      .container {
+        padding: 0 20px;
+      }
+
+      .home-title,
+      .signin-title,
+      .test-title {
+        font-size: 34px;
+      }
+
+      .page-title {
+        font-size: 28px;
+      }
+
+      .home-visual-stage {
+        min-height: auto;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .preview-card-quiz,
+      .preview-card-rec {
+        transform: none;
+        margin-left: 0;
+        width: 100%;
+        max-width: 360px;
+      }
+
+      .preview-card-quiz:hover,
+      .preview-card-rec:hover {
+        transform: none;
+      }
+
+      .home-steps-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .home-step-arrow {
+        transform: rotate(90deg);
+        margin: -4px 0;
+      }
+
+      .test-stats-grid,
+      .reviews-grid,
+      .blog-grid,
+      .trait-bars,
+      .ai-top-matches-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feedback-header-grid {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .school-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .metrics-bar-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="nav-left-spacer">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="#home" class="brand-logo" data-nav="home" aria-label="FINDUni Home">
+          <svg class="brand-emblem" viewBox="0 0 80 72" fill="none" aria-hidden="true">
+            <!-- Open book left page -->
+            <path d="M12 31C19 31.5 27 34.5 34 40.5V56.5C27 52 19 50 12 50V31Z" stroke="#7C3FC7" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M8 35V54C16.5 54 25.5 56.5 34 62.5" stroke="#7C3FC7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Open book right page -->
+            <path d="M68 31C61 31.5 53 34.5 46 40.5V56.5C53 52 61 50 68 50V31Z" stroke="#7C3FC7" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M72 35V54C68.5 54 65 54.4 61.5 55.2" stroke="#7C3FC7" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- Golden lower-right book ribbon -->
+            <path d="M44 62.5C50 58 56.5 55.6 62 55.1" stroke="#F6B918" stroke-width="3.4" stroke-linecap="round"/>
+            <!-- Rising golden swoosh figure -->
+            <path d="M39.5 60C38 49.5 38.5 40 42.5 34.5C47 28.5 55.5 26.5 62.5 18.5C59 27.5 52 33 46.5 38.5C41.5 43.5 40.5 51 39.5 60Z" fill="#F6B918"/>
+            <!-- Purple head -->
+            <circle cx="42" cy="23.5" r="5.6" fill="#7C3FC7"/>
+            <!-- Tilted purple graduation cap -->
+            <polygon points="27,15.5 41.5,8.5 55.5,14 41,21" fill="#7C3FC7"/>
+            <path d="M33.5 17.5V20.5C33.5 20.5 37.5 22.5 42.5 21.5L47 18.5" fill="#7C3FC7"/>
+            <!-- Hanging golden tassel -->
+            <path d="M29.5 16.5V25.5" stroke="#F6B918" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="29.5" cy="27.2" rx="2.1" ry="2.8" fill="#F6B918"/>
+            <!-- 5-point golden star -->
+            <polygon points="62,5.5 63.9,10 68.7,10.4 65,13.6 66.2,18.3 62,15.8 57.8,18.3 59,13.6 55.3,10.4 60.1,10" fill="#F6B918"/>
+          </svg>
+          <span class="brand-text-stack">
+            <span class="brand-wordmark"><span class="brand-find">FINDU</span><span class="brand-uni">ni</span></span>
+            <span class="brand-tagline">KNOW YOURSELF &bull; CHOOSE WELL &bull; GO FURTHER</span>
+          </span>
+        </a>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="desktopNavLinks">
+          <li><a href="#home" class="nav-link" data-route="home">Career Guidance</a></li>
+          <li><a href="#majors" class="nav-link" data-route="majors">Majors</a></li>
+          <li><a href="#schools" class="nav-link" data-route="schools">Schools</a></li>
+          <li><a href="#blog" class="nav-link" data-route="blog">Blog</a></li>
+          <li><a href="#feedback" class="nav-link" data-route="feedback">Student's Feedback</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions" id="navActions"></div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-links">
+        <a href="#home" class="nav-link" data-route="home">Career Guidance</a>
+        <a href="#majors" class="nav-link" data-route="majors">Majors</a>
+        <a href="#schools" class="nav-link" data-route="schools">Schools</a>
+        <a href="#blog" class="nav-link" data-route="blog">Blog</a>
+        <a href="#feedback" class="nav-link" data-route="feedback">Student's Feedback</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ================= SCREEN 01: HOME ================= -->
+    <section id="view-home" class="page-view">
+      <div class="blob-layer">
+        <div class="blob blob-home-lavender"></div>
+        <div class="blob blob-home-yellow-top"></div>
+        <div class="blob blob-home-yellow-bottom"></div>
+      </div>
+
+      <div class="container">
+        <div class="home-hero">
+          <div>
+            <div class="eyebrow">KNOW YOURSELF &bull; CHOOSE WELL &bull; GO FURTHER</div>
+            <h1 class="home-title">Discover the right<br />career path for you</h1>
+            <p class="home-subtitle">
+              Take a personality test, discover your strengths, and get major and school recommendations for your future.
+            </p>
+            <div class="home-cta-row">
+              <button class="btn-primary-yellow" data-nav="test">
+                Start test
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </button>
+              <button class="btn-outline-purple" data-nav="majors">
+                Explore majors
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="home-visual-stage">
+            <div class="preview-card-quiz">
+              <div class="preview-quiz-step">Question 5/15</div>
+              <div class="preview-quiz-q">What type of work suits you best?</div>
+              <div class="preview-options" id="homePreviewOptions">
+                <button class="preview-option selected" type="button" data-preview-idx="0">
+                  <span class="radio-dot"></span>
+                  <span>Creative and idea-driven</span>
+                </button>
+                <button class="preview-option" type="button" data-preview-idx="1">
+                  <span class="radio-dot"></span>
+                  <span>Analytical and logical</span>
+                </button>
+                <button class="preview-option" type="button" data-preview-idx="2">
+                  <span class="radio-dot"></span>
+                  <span>Working with people</span>
+                </button>
+                <button class="preview-option" type="button" data-preview-idx="3">
+                  <span class="radio-dot"></span>
+                  <span>Hands-on, practical experience</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="preview-card-rec">
+              <div class="preview-rec-title">Recommended for you</div>
+              <div class="preview-rec-list">
+                <button class="preview-rec-item" type="button" data-open-major="multimedia-communication">
+                  <span class="preview-rec-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                  </span>
+                  <span class="preview-rec-label">Multimedia Communication</span>
+                  <span class="preview-rec-chevron">&rsaquo;</span>
+                </button>
+                <button class="preview-rec-item" type="button" data-open-major="digital-marketing">
+                  <span class="preview-rec-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                  </span>
+                  <span class="preview-rec-label">Digital Marketing</span>
+                  <span class="preview-rec-chevron">&rsaquo;</span>
+                </button>
+                <button class="preview-rec-item" type="button" data-open-major="ux-design">
+                  <span class="preview-rec-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  </span>
+                  <span class="preview-rec-label">User Experience Design</span>
+                  <span class="preview-rec-chevron">&rsaquo;</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-steps-row">
+          <button class="home-step-card" type="button" data-nav="test">
+            <span class="step-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
+            </span>
+            <div>
+              <div class="step-card-title">Personality Test</div>
+              <div class="step-card-desc">Discover your strengths, interests, and career direction.</div>
+            </div>
+          </button>
+
+          <span class="home-step-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </span>
+
+          <button class="home-step-card" type="button" data-nav="majors">
+            <span class="step-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </span>
+            <div>
+              <div class="step-card-title">Major Suggestions</div>
+              <div class="step-card-desc">Get a list of majors that match your personality and abilities.</div>
+            </div>
+          </button>
+
+          <span class="home-step-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </span>
+
+          <button class="home-step-card" type="button" data-nav="schools">
+            <span class="step-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </span>
+            <div>
+              <div class="step-card-title">School Recommendations</div>
+              <div class="step-card-desc">Explore schools that offer the programs you are interested in.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCREEN 02: SIGN IN ================= -->
+    <section id="view-signin" class="page-view">
+      <div class="blob-layer">
+        <div class="blob blob-signin-lavender"></div>
+        <div class="blob blob-signin-yellow"></div>
+      </div>
+
+      <div class="container">
+        <div class="signin-grid">
+          <div>
+            <div class="eyebrow">KNOW YOURSELF &bull; CHOOSE WELL &bull; GO FURTHER</div>
+            <h1 class="signin-title" id="authHeadline">Welcome back</h1>
+            <p class="signin-subtitle" id="authSubtitle">
+              Sign in to continue your personality test, save major suggestions, and view school recommendations.
+            </p>
+
+            <div class="signin-highlights">
+              <div class="signin-highlight-item">
+                <span class="signin-highlight-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                </span>
+                <span>Save<br />results</span>
+              </div>
+              <div class="signin-highlight-item">
+                <span class="signin-highlight-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                </span>
+                <span>Track<br />progress</span>
+              </div>
+              <div class="signin-highlight-item">
+                <span class="signin-highlight-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.8l-5.2 3.7L16.5 21 12 17.5 7.5 21l1.7-6.5L4 10.8l6.1-2L12 3z"/></svg>
+                </span>
+                <span>Get<br />recommendations</span>
+              </div>
+            </div>
+
+            <div class="signin-new-here" id="authSidePrompt">
+              New here? <button type="button" class="link-purple" id="toggleAuthModeLeft">Create an account</button>
+            </div>
+          </div>
+
+          <div class="auth-card">
+            <form id="authForm">
+              <div class="form-group" id="fullNameGroup" style="display: none;">
+                <label class="form-label" for="authFullName">Full Name</label>
+                <div class="input-wrap">
+                  <span class="input-icon-left">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  </span>
+                  <input class="form-input" id="authFullName" type="text" placeholder="Enter your name (e.g. Danish)" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="authEmail">Email</label>
+                <div class="input-wrap">
+                  <span class="input-icon-left">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  </span>
+                  <input class="form-input" id="authEmail" type="email" value="danish@finduni.vn" placeholder="Enter your email" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="authPassword">Password</label>
+                <div class="input-wrap">
+                  <span class="input-icon-left">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  </span>
+                  <input class="form-input" id="authPassword" type="password" value="finduni2026" placeholder="Enter your password" required />
+                  <button type="button" class="input-toggle-eye" id="togglePasswordBtn" aria-label="Show password">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-row-between">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="rememberMeCheck" checked />
+                  <span>Remember me</span>
+                </label>
+                <button type="button" class="link-purple" id="forgotPasswordBtn" style="text-decoration:underline;">Forgot password?</button>
+              </div>
+
+              <button type="submit" class="btn-full-yellow" id="authSubmitBtn">Sign in</button>
+            </form>
+
+            <div class="auth-divider">or</div>
+
+            <button type="button" class="btn-social" id="googleAuthBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+              </svg>
+              <span>Continue with Google</span>
+            </button>
+
+            <button type="button" class="btn-social" id="appleAuthBtn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+              </svg>
+              <span>Continue with Apple</span>
+            </button>
+
+            <div class="auth-card-footer" id="authCardFooter">
+              Don't have an account? <button type="button" class="link-purple" id="toggleAuthModeCard">Sign up</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCREEN 03: PERSONALITY TEST ================= -->
+    <section id="view-test" class="page-view">
+      <div class="blob-layer">
+        <div class="blob blob-test-left"></div>
+        <div class="blob blob-test-right"></div>
+      </div>
+
+      <div class="container">
+        <div class="test-center-wrap" id="testIntroView">
+          <h1 class="test-title">Personality test</h1>
+          <p class="test-subtitle">
+            Answer a few simple questions to discover your strengths, interests, and suitable career paths.
+          </p>
+
+          <div class="test-info-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>Please answer honestly. Your choices and written responses are combined to personalize your results.</span>
+          </div>
+
+          <div class="test-stats-grid">
+            <div class="test-stat-card">
+              <span class="test-stat-icon">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
+              </span>
+              <div class="test-stat-label">7 MCQ &bull; 3 Essays</div>
+            </div>
+
+            <div class="test-stat-card">
+              <span class="test-stat-icon">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <div class="test-stat-label">5–10 minutes</div>
+            </div>
+
+            <div class="test-stat-card">
+              <span class="test-stat-icon">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.8L20 10.8l-5.2 3.7L16.5 21 12 17.5 7.5 21l1.7-6.5L4 10.8l6.1-2L12 3z"/></svg>
+              </span>
+              <div class="test-stat-label">Personalised results</div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;">
+            <button type="button" class="btn-take-test-lg" id="startQuizBtn">Take Test</button>
+            <button type="button" class="btn-outline-card" id="viewSavedReportBtn" style="display:none;height:46px;padding:0 20px;">View last report &rarr;</button>
+          </div>
+        </div>
+
+        <div id="testRunnerView" style="display: none;"></div>
+      </div>
+    </section>
+
+    <!-- ================= SCREEN 04: MAJOR SUGGESTIONS ================= -->
+    <section id="view-majors" class="page-view">
+      <div class="blob-layer">
+        <div class="blob blob-majors-right"></div>
+        <div class="blob blob-majors-left"></div>
+      </div>
+
+      <div class="container">
+        <div class="page-header">
+          <h1 class="page-title">Major suggestions for you</h1>
+          <p class="page-subtitle">Explore majors that match your interests, strengths, and preferred way of working.</p>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="filter-pills" id="majorFilterPills">
+            <button type="button" class="filter-pill active" data-major-cat="Creative">Creative</button>
+            <button type="button" class="filter-pill" data-major-cat="Analytical">Analytical</button>
+            <button type="button" class="filter-pill" data-major-cat="Social">Social</button>
+            <button type="button" class="filter-pill" data-major-cat="Technology">Technology</button>
+          </div>
+
+          <select class="sort-select" id="majorSortSelect" aria-label="Sort majors">
+            <option value="best">Best match</option>
+            <option value="alpha">Name (A–Z)</option>
+            <option value="saved">Saved first</option>
+          </select>
+        </div>
+
+        <div class="majors-list" id="majorsList"></div>
+      </div>
+    </section>
+
+    <!-- ================= SCREEN 05: SCHOOL RECOMMENDATIONS ================= -->
+    <section id="view-schools" class="page-view">
+      <div class="blob-layer">
+        <div class="blob blob-schools-left"></div>
+        <div class="blob blob-schools-right"></div>
+      </div>
+
+      <div class="container">
+        <div class="page-header">
+          <h1 class="page-title">School recommendations in Hanoi</h1>
+          <p class="page-subtitle">Browse universities in Hanoi that align with your preferred majors and career goals.</p>
+        </div>
+
+        <div class="school-chips-row" id="schoolFilterChips">
+          <button type="button" class="school-chip" data-school-filter="Public">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><polygon points="12 2 20 7 4 7"/></svg>
+            <span>Public</span>
+          </button>
+          <button type="button" class="school-chip" data-school-filter="Private">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+            <span>Private</span>
+          </button>
+          <button type="button" class="school-chip" data-school-filter="English-friendly">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>English-friendly</span>
+          </button>
+          <button type="button" class="school-chip" data-school-filter="Top match">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Top match</span>
+          </button>
+        </div>
+
+        <div class="schools-layout">
+          <div class="schools-list" id="schoolsList"></div>
+
+          <aside class="sidebar-match-card">
+            <h2 class="sidebar-match-title">How we match schools</h2>
+            <div class="criteria-list">
+              <button type="button" class="criteria-item" data-criteria>
+                <span class="criteria-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </span>
+                <span class="criteria-body">
+                  <div class="criteria-title">Major relevance</div>
+                  <div class="criteria-desc">Match schools that are strong in your preferred majors.</div>
+                  <div class="criteria-extra">Weighted by faculty reputation, curriculum depth, and graduate employment alignment.</div>
+                </span>
+                <span class="criteria-chevron">&rsaquo;</span>
+              </button>
+
+              <button type="button" class="criteria-item" data-criteria>
+                <span class="criteria-icon amber">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <span class="criteria-body">
+                  <div class="criteria-title">Location</div>
+                  <div class="criteria-desc">Focus on universities in Hanoi for convenient study and living.</div>
+                  <div class="criteria-extra">Includes campus district accessibility across Cầu Giấy, Hai Bà Trưng, and Đống Đa.</div>
+                </span>
+                <span class="criteria-chevron">&rsaquo;</span>
+              </button>
+
+              <button type="button" class="criteria-item" data-criteria>
+                <span class="criteria-icon amber">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                </span>
+                <span class="criteria-body">
+                  <div class="criteria-title">Learning environment</div>
+                  <div class="criteria-desc">Consider academic quality, opportunities, and overall fit.</div>
+                  <div class="criteria-extra">Evaluates student clubs, international exchange tracks, and industry partner networks.</div>
+                </span>
+                <span class="criteria-chevron">&rsaquo;</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCREEN 06: STUDENT'S FEEDBACK ================= -->
+    <section id="view-feedback" class="page-view">
+      <div class="blob-layer">
+        <div class="blob blob-feedback-left"></div>
+        <div class="blob blob-feedback-right"></div>
+      </div>
+
+      <div class="container">
+        <div class="feedback-header-grid">
+          <div>
+            <h1 class="page-title">Student's Feedback</h1>
+            <p class="page-subtitle">
+              Real stories and reviews from students who have used our platform to explore majors, find suitable schools, and plan their future.
+            </p>
+          </div>
+
+          <div class="feedback-illustration" aria-hidden="true">
+            <svg width="210" height="106" viewBox="0 0 210 106" fill="none">
+              <circle cx="112" cy="54" r="50" fill="#EAE7FD" />
+              <circle cx="176" cy="76" r="22" fill="#FDF0BF" />
+              <rect x="26" y="16" width="152" height="58" rx="13" fill="#FFFFFF" stroke="#ECECF4" />
+              <g transform="translate(46, 33)">
+                <polygon points="10,1 12.9,6.9 19.5,7.8 14.7,12.4 15.9,19 10,15.8 4.1,19 5.3,12.4 0.5,7.8 7.1,6.9" fill="#F5CA43"/>
+                <polygon transform="translate(24,0)" points="10,1 12.9,6.9 19.5,7.8 14.7,12.4 15.9,19 10,15.8 4.1,19 5.3,12.4 0.5,7.8 7.1,6.9" fill="#F5CA43"/>
+                <polygon transform="translate(48,0)" points="10,1 12.9,6.9 19.5,7.8 14.7,12.4 15.9,19 10,15.8 4.1,19 5.3,12.4 0.5,7.8 7.1,6.9" fill="#F5CA43"/>
+                <polygon transform="translate(72,0)" points="10,1 12.9,6.9 19.5,7.8 14.7,12.4 15.9,19 10,15.8 4.1,19 5.3,12.4 0.5,7.8 7.1,6.9" fill="#F5CA43"/>
+                <polygon transform="translate(96,0)" points="10,1 12.9,6.9 19.5,7.8 14.7,12.4 15.9,19 10,15.8 4.1,19 5.3,12.4 0.5,7.8 7.1,6.9" fill="#F5CA43"/>
+              </g>
+              <rect x="64" y="61" width="76" height="5" rx="2.5" fill="#E8E6F8" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="metrics-bar-card">
+          <div class="metric-cell">
+            <div class="metric-rating-box">
+              <div class="metric-score-big"><span id="avgRatingText" style="font-size:28px;color:var(--text-primary);font-weight:800;">4.8</span> <span>/ 5</span></div>
+              <div class="metric-stars">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#F5CA43"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#F5CA43"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#F5CA43"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#F5CA43"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#F5CA43"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div class="metric-sub" id="totalReviewsSub">(100+ reviews)</div>
+            </div>
+          </div>
+
+          <div class="metric-cell">
+            <span class="metric-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <div>
+              <div class="metric-val">1,000+</div>
+              <div class="metric-label">Students</div>
+            </div>
+          </div>
+
+          <div class="metric-cell">
+            <span class="metric-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>
+            </span>
+            <div>
+              <div class="metric-val">98%</div>
+              <div class="metric-label">Find it helpful</div>
+            </div>
+          </div>
+
+          <div class="metric-cell">
+            <span class="metric-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <div>
+              <div class="metric-val" id="feedbackCountVal">50+</div>
+              <div class="metric-label">Feedbacks</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feedback-toolbar">
+          <div class="filter-pills" id="feedbackFilterPills">
+            <button type="button" class="filter-pill active" data-fb-cat="All feedbacks">All feedbacks</button>
+            <button type="button" class="filter-pill" data-fb-cat="Personality test">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+              <span>Personality test</span>
+            </button>
+            <button type="button" class="filter-pill" data-fb-cat="Major suggestions">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.8L20 10.8l-5.2 3.7L16.5 21 12 17.5 7.5 21l1.7-6.5L4 10.8l6.1-2L12 3z"/></svg>
+              <span>Major suggestions</span>
+            </button>
+            <button type="button" class="filter-pill" data-fb-cat="School recommendations">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              <span>School recommendations</span>
+            </button>
+          </div>
+
+          <button type="button" class="btn-write-review" id="openReviewModalBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span>Write a review</span>
+          </button>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid"></div>
+
+        <div class="pagination" id="feedbackPagination"></div>
+      </div>
+    </section>
+
+    <!-- ================= BONUS VIEW: BLOG ================= -->
+    <section id="view-blog" class="page-view">
+      <div class="blob-layer">
+        <div class="blob blob-majors-right"></div>
+        <div class="blob blob-majors-left"></div>
+      </div>
+
+      <div class="container">
+        <div class="page-header">
+          <div class="eyebrow">FINDUNI CAREER GUIDES</div>
+          <h1 class="page-title">Career &amp; University Blog</h1>
+          <p class="page-subtitle">Practical guides to help high school and university students choose majors and plan life in Hanoi.</p>
+        </div>
+
+        <div class="blog-grid" id="blogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= SHARED MODAL ================= -->
+  <div class="modal-backdrop" id="appModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel" id="appModalPanel"></div>
+  </div>
+
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= DATA ================= */
+      const MAJORS_DATA = [
+        {
+          id: 'multimedia-communication',
+          name: 'Multimedia Communication',
+          baseMatch: 95,
+          categories: ['Creative', 'Social'],
+          iconType: 'megaphone',
+          iconTheme: 'purple',
+          desc: 'Create and deliver engaging content across multiple media platforms.',
+          bestFor: 'Creative and expressive people',
+          keySkills: 'Content creation, storytelling',
+          careerPaths: 'Media, content, communication',
+          overview: 'Multimedia Communication blends visual design, digital storytelling, video production, and brand journalism to craft compelling campaigns across social, web, and broadcast media.',
+          curriculum: ['Digital Storytelling', 'Visual & Motion Design', 'Media Production Studio', 'Social Campaign Strategy'],
+          recommendedSchools: ['Vietnam National University, Hanoi', 'Foreign Trade University'],
+          salaryRange: '12–28M VND / month (junior to lead)'
+        },
+        {
+          id: 'digital-marketing',
+          name: 'Digital Marketing',
+          baseMatch: 92,
+          categories: ['Creative', 'Analytical'],
+          iconType: 'chart',
+          iconTheme: 'purple',
+          desc: 'Plan, create, and optimize marketing campaigns across digital channels.',
+          bestFor: 'Data-driven and creative people',
+          keySkills: 'Marketing, data analysis',
+          careerPaths: 'Digital marketing, growth, brand',
+          overview: 'Digital Marketing teaches you how to combine consumer psychology, performance analytics, SEO/SEM, and creative messaging to grow modern brands online.',
+          curriculum: ['Performance Analytics', 'SEO & Content Strategy', 'Consumer Behavior', 'Omnichannel Growth Labs'],
+          recommendedSchools: ['Foreign Trade University', 'National Economics University'],
+          salaryRange: '13–32M VND / month (junior to manager)'
+        },
+        {
+          id: 'ux-design',
+          name: 'User Experience Design',
+          baseMatch: 90,
+          categories: ['Creative', 'Technology'],
+          iconType: 'code',
+          iconTheme: 'purple',
+          desc: 'Design simple, useful, and enjoyable experiences for users.',
+          bestFor: 'Empathetic and detail-oriented people',
+          keySkills: 'User research, interaction design',
+          careerPaths: 'UX designer, product designer',
+          overview: 'User Experience Design focuses on understanding human needs through research, structuring intuitive workflows, prototyping interfaces, and testing digital products.',
+          curriculum: ['Human-Computer Interaction', 'Design Systems & UI', 'Qualitative User Research', 'Prototyping & Usability Testing'],
+          recommendedSchools: ['Hanoi University of Science and Technology', 'Vietnam National University, Hanoi'],
+          salaryRange: '15–38M VND / month (junior to senior)'
+        },
+        {
+          id: 'business-administration',
+          name: 'Business Administration',
+          baseMatch: 88,
+          categories: ['Analytical', 'Social'],
+          iconType: 'briefcase',
+          iconTheme: 'amber',
+          desc: 'Learn how to manage people, resources, and business operations.',
+          bestFor: 'Organized and goal-oriented people',
+          keySkills: 'Management, communication',
+          careerPaths: 'Operations, project, management',
+          overview: 'Business Administration equips future leaders with strategic planning, financial literacy, organizational leadership, and operational decision-making skills.',
+          curriculum: ['Organizational Leadership', 'Corporate Finance', 'Operations & Supply Chain', 'Business Strategy'],
+          recommendedSchools: ['National Economics University', 'Foreign Trade University'],
+          salaryRange: '14–35M VND / month (specialist to manager)'
+        }
+      ];
+
+      const SCHOOLS_DATA = [
+        {
+          id: 'vnu',
+          name: 'Vietnam National University, Hanoi',
+          district: 'Cầu Giấy',
+          type: 'Public',
+          typeLabel: 'Public university',
+          englishFriendly: true,
+          topMatch: true,
+          desc: 'Multidisciplinary, strong across natural sciences, social sciences, and technology.',
+          crestColor: '#1E824C',
+          crestAccent: '#E7F6EE',
+          crestAbbr: 'VNU',
+          strengths: ['Multidisciplinary Research', 'Media & Social Sciences', 'Computer & Data Science'],
+          englishPrograms: 'Honors & International Standard tracks in IT, Communication, and Economics.',
+          alignedMajors: ['Multimedia Communication', 'User Experience Design', 'Business Administration']
+        },
+        {
+          id: 'hust',
+          name: 'Hanoi University of Science and Technology',
+          district: 'Hai Bà Trưng',
+          type: 'Public',
+          typeLabel: 'Public university',
+          englishFriendly: true,
+          topMatch: true,
+          desc: 'Strong in engineering and technology.',
+          crestColor: '#C92A2A',
+          crestAccent: '#FCEAEA',
+          crestAbbr: 'HUST',
+          strengths: ['Software Engineering', 'Human-Computer Interaction', 'Applied Data Science'],
+          englishPrograms: 'ELITECH English-taught engineering and ICT programs.',
+          alignedMajors: ['User Experience Design', 'Digital Marketing']
+        },
+        {
+          id: 'ftu',
+          name: 'Foreign Trade University',
+          district: 'Đống Đa',
+          type: 'Public',
+          typeLabel: 'Public university',
+          englishFriendly: true,
+          topMatch: true,
+          desc: 'Strong in business, economics, and international studies.',
+          crestColor: '#A61E4D',
+          crestAccent: '#FDECF2',
+          crestAbbr: 'FTU',
+          strengths: ['International Business', 'Digital Commerce', 'Global Communication'],
+          englishPrograms: 'High-quality English-medium BBA and International Economics tracks.',
+          alignedMajors: ['Digital Marketing', 'Multimedia Communication', 'Business Administration']
+        },
+        {
+          id: 'neu',
+          name: 'National Economics University',
+          district: 'Hai Bà Trưng',
+          type: 'Public',
+          typeLabel: 'Public university',
+          englishFriendly: true,
+          topMatch: true,
+          desc: 'Strong in economics, business, and management.',
+          crestColor: '#1C5BD8',
+          crestAccent: '#EBF2FE',
+          crestAbbr: 'NEU',
+          strengths: ['Business Management', 'Marketing Analytics', 'Finance & Entrepreneurship'],
+          englishPrograms: 'EPMP & POHE English-taught Business Administration and Marketing programs.',
+          alignedMajors: ['Business Administration', 'Digital Marketing']
+        },
+        {
+          id: 'fpt',
+          name: 'FPT University Hanoi',
+          district: 'Thạch Thất',
+          type: 'Private',
+          typeLabel: 'Private university',
+          englishFriendly: true,
+          topMatch: false,
+          desc: 'Industry-oriented private university strong in software, digital design, and marketing.',
+          crestColor: '#E66A1F',
+          crestAccent: '#FFF1E8',
+          crestAbbr: 'FPT',
+          strengths: ['Digital Art & UX Design', 'Software Engineering', 'Digital Marketing'],
+          englishPrograms: '100% English curriculum materials with global OJT internship semester.',
+          alignedMajors: ['User Experience Design', 'Digital Marketing', 'Multimedia Communication']
+        },
+        {
+          id: 'vinuni',
+          name: 'VinUniversity',
+          district: 'Gia Lâm',
+          type: 'Private',
+          typeLabel: 'Private university',
+          englishFriendly: true,
+          topMatch: true,
+          desc: 'International private university with Cornell & UPenn-co-developed business and tech degrees.',
+          crestColor: '#2B3A67',
+          crestAccent: '#EDF0F8',
+          crestAbbr: 'VIN',
+          strengths: ['Global Business Administration', 'Computer Science', 'Entrepreneurship'],
+          englishPrograms: 'Full English-medium instruction with international faculty.',
+          alignedMajors: ['Business Administration', 'User Experience Design']
+        }
+      ];
+
+      const DEFAULT_REVIEWS = [
+        {
+          id: 'rev-1',
+          name: 'Nguyen Minh Anh',
+          uni: 'Hanoi University of Science and Technology',
+          rating: '5.0',
+          quote: 'The personality test is fun and very accurate! It helped me realize my strengths and choose a major that truly fits me.',
+          tags: ['Personality test', 'Major suggestions'],
+          avatarBg: '#EAE7FD',
+          avatarHair: '#2D2A4A',
+          avatarSkin: '#F6CBB4',
+          avatarShirt: '#6C53E6'
+        },
+        {
+          id: 'rev-2',
+          name: 'Tran Quoc Dat',
+          uni: 'Foreign Trade University',
+          rating: '4.8',
+          quote: 'Clear information, useful major suggestions, and very intuitive school recommendations. Highly recommended for high school students!',
+          tags: ['Major suggestions', 'School recommendations'],
+          avatarBg: '#FEF5D4',
+          avatarHair: '#1F2433',
+          avatarSkin: '#ECC0A7',
+          avatarShirt: '#3D5AF1'
+        },
+        {
+          id: 'rev-3',
+          name: 'Le Thu Ha',
+          uni: 'Vietnam National University, Hanoi',
+          rating: '5.0',
+          quote: 'The interface is simple and easy to use. It helps me explore different career paths and plan my next steps with more confidence.',
+          tags: ['Career guidance', 'School recommendations'],
+          avatarBg: '#E7F6EE',
+          avatarHair: '#3A2A28',
+          avatarSkin: '#F5C7B0',
+          avatarShirt: '#1E824C'
+        },
+        {
+          id: 'rev-4',
+          name: 'Pham Gia Huy',
+          uni: 'National Economics University',
+          rating: '4.9',
+          quote: 'Comparing Digital Marketing and Business Administration side by side made my entrance exam choices much clearer.',
+          tags: ['Major suggestions', 'Personality test'],
+          avatarBg: '#EBF2FE',
+          avatarHair: '#1D2230',
+          avatarSkin: '#E8B89C',
+          avatarShirt: '#1C5BD8'
+        },
+        {
+          id: 'rev-5',
+          name: 'Vu Khanh Linh',
+          uni: 'Foreign Trade University',
+          rating: '4.8',
+          quote: 'I loved seeing how Hanoi universities match my strengths by location and learning environment.',
+          tags: ['School recommendations'],
+          avatarBg: '#FDECF2',
+          avatarHair: '#2A2238',
+          avatarSkin: '#F7CEB8',
+          avatarShirt: '#A61E4D'
+        },
+        {
+          id: 'rev-6',
+          name: 'Do Hoang Nam',
+          uni: 'Hanoi University of Science and Technology',
+          rating: '5.0',
+          quote: 'Short, thoughtful questions that got me excited about UX Design before university applications opened.',
+          tags: ['Personality test', 'Major suggestions'],
+          avatarBg: '#EFEBFD',
+          avatarHair: '#242738',
+          avatarSkin: '#F0C3AA',
+          avatarShirt: '#6C53E6'
+        },
+        {
+          id: 'rev-7',
+          name: 'Hoang Mai Chi',
+          uni: 'Vietnam National University, Hanoi',
+          rating: '4.7',
+          quote: 'The key skills breakdown showed me exactly what to build in high school before studying Multimedia Communication.',
+          tags: ['Major suggestions', 'Career guidance'],
+          avatarBg: '#FEF5D4',
+          avatarHair: '#382B24',
+          avatarSkin: '#F5C9B2',
+          avatarShirt: '#D49312'
+        },
+        {
+          id: 'rev-8',
+          name: 'Bui Tuan Kiet',
+          uni: 'FPT University Hanoi',
+          rating: '4.9',
+          quote: 'Being able to filter between public and English-friendly schools in Hanoi saved my family hours of research.',
+          tags: ['School recommendations'],
+          avatarBg: '#FFF1E8',
+          avatarHair: '#1E202B',
+          avatarSkin: '#EAB99E',
+          avatarShirt: '#E66A1F'
+        },
+        {
+          id: 'rev-9',
+          name: 'Nguyen Thao Vy',
+          uni: 'National Economics University',
+          rating: '5.0',
+          quote: 'Clear, honest, and student-friendly. Every 12th grader should try the personality assessment first.',
+          tags: ['Personality test', 'School recommendations'],
+          avatarBg: '#EAE7FD',
+          avatarHair: '#2F2640',
+          avatarSkin: '#F6CCB6',
+          avatarShirt: '#5A41D4'
+        }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        {
+          type: 'mcq',
+          q: 'What type of work suits you best?',
+          options: [
+            { text: 'Creative and idea-driven', trait: 'Creative' },
+            { text: 'Analytical and logical', trait: 'Analytical' },
+            { text: 'Working with people', trait: 'Social' },
+            { text: 'Hands-on, practical technology', trait: 'Technology' }
+          ]
+        },
+        {
+          type: 'mcq',
+          q: 'When starting a group school project, which role do you naturally take?',
+          options: [
+            { text: 'Designing the visual slides and storytelling', trait: 'Creative' },
+            { text: 'Researching data and structuring the argument', trait: 'Analytical' },
+            { text: 'Coordinating teammates and presenting', trait: 'Social' },
+            { text: 'Building the digital prototype or tool', trait: 'Technology' }
+          ]
+        },
+        {
+          type: 'mcq',
+          q: 'Which weekend activity sounds most energizing to you?',
+          options: [
+            { text: 'Shooting a short video or sketching concepts', trait: 'Creative' },
+            { text: 'Solving logic puzzles or analyzing market trends', trait: 'Analytical' },
+            { text: 'Volunteering or organizing a student club meetup', trait: 'Social' },
+            { text: 'Testing a new app and redesigning its layout', trait: 'Technology' }
+          ]
+        },
+        {
+          type: 'mcq',
+          q: 'What kind of problem do you enjoy solving most?',
+          options: [
+            { text: 'How to make a message memorable and inspiring', trait: 'Creative' },
+            { text: 'How to improve performance using numbers', trait: 'Analytical' },
+            { text: 'How to help a team collaborate smoothly', trait: 'Social' },
+            { text: 'How to make a digital interface effortless to use', trait: 'Technology' }
+          ]
+        },
+        {
+          type: 'mcq',
+          q: 'In your ideal future job, what matters most?',
+          options: [
+            { text: 'Expressing original ideas across media', trait: 'Creative' },
+            { text: 'Making smart, evidence-based decisions', trait: 'Analytical' },
+            { text: 'Leading people and growing an organization', trait: 'Social' },
+            { text: 'Crafting modern digital products for users', trait: 'Technology' }
+          ]
+        },
+        {
+          type: 'mcq',
+          q: 'Which school subject or club feels closest to your strengths?',
+          options: [
+            { text: 'Literature, Art, or Media Club', trait: 'Creative' },
+            { text: 'Mathematics or Economics', trait: 'Analytical' },
+            { text: 'Debate, Event Organizing, or Leadership', trait: 'Social' },
+            { text: 'Informatics, Design, or Robotics', trait: 'Technology' }
+          ]
+        },
+        {
+          type: 'mcq',
+          q: 'How do you prefer to learn a new skill or tackle an unfamiliar challenge?',
+          options: [
+            { text: 'Experimenting freely, sketching concepts, and learning by creating', trait: 'Creative' },
+            { text: 'Breaking it down step by step with guides, data, and case studies', trait: 'Analytical' },
+            { text: 'Discussing with mentors, joining study groups, and collaborating', trait: 'Social' },
+            { text: 'Testing digital tools, building a quick prototype, and iterating hands-on', trait: 'Technology' }
+          ]
+        },
+        {
+          type: 'open',
+          label: 'Past Achievement & Strengths',
+          q: 'Describe a school project, club activity, or personal achievement you felt proud of. What role did you play and what excited you most about it?',
+          placeholder: 'e.g. I led the media campaign for our school event, designed visuals, and coordinated a team of 8 friends...',
+          sampleAnswer: 'I led the media and design team for our high school cultural festival. I created posters, edited short videos, and coordinated tasks with classmates, and I loved seeing people react to our creative ideas.'
+        },
+        {
+          type: 'open',
+          label: 'Career Curiosity',
+          q: 'If you could spend a full day shadowing someone in any career or solving a real-world problem, what would you choose and why?',
+          placeholder: 'e.g. I would shadow a UX designer building a student app, or a digital marketer analyzing campaign growth...',
+          sampleAnswer: 'I would love to shadow a UX product designer or digital strategist at a tech company in Hanoi to see how they interview users, test app prototypes, and turn data insights into useful products.'
+        },
+        {
+          type: 'open',
+          label: 'Future Work Environment & Goals',
+          q: 'What kind of work environment and long-term impact do you hope for after graduating from university?',
+          placeholder: 'e.g. A collaborative, innovative team where I can combine technology and creativity to make products people love...',
+          sampleAnswer: 'I hope to work in a collaborative, international environment where I can combine creativity, user research, and modern digital tools to build helpful services for Vietnamese students and young professionals.'
+        }
+      ];
+
+      const BLOG_ARTICLES = [
+        {
+          id: 'choose-major-strengths',
+          tag: 'Career Guidance',
+          readTime: '4 min read',
+          title: 'How to Match Your Personality Traits to the Right University Major',
+          excerpt: 'Learn why aligning daily study habits and natural curiosity beats chasing short-term trends.',
+          body: 'Choosing a major starts with honest self-reflection. Instead of picking only by entrance scores, map how you prefer to solve problems: Creative thinkers thrive in Multimedia Communication or UX Design, while Analytical minds excel in Digital Marketing analytics and Business Administration. Combine your top two strengths to find an overlap that stays motivating across four years.'
+        },
+        {
+          id: 'hanoi-universities-guide',
+          tag: 'Hanoi Schools',
+          readTime: '5 min read',
+          title: 'Comparing Top Public & English-Friendly Universities in Hanoi',
+          excerpt: 'A practical overview of VNU, HUST, FTU, and NEU strengths, campus districts, and student culture.',
+          body: 'Hanoi hosts Vietnam\'s richest cluster of specialized and multidisciplinary universities. VNU in Cầu Giấy offers broad research options; HUST in Hai Bà Trưng leads in engineering and tech; FTU in Đống Đa excels in international business and global skills; and NEU leads in economics and management. Visit each campus district and review English-track options before finalizing your wish list.'
+        },
+        {
+          id: 'ux-vs-marketing',
+          tag: 'Major Deep Dive',
+          readTime: '3 min read',
+          title: 'Digital Marketing vs. User Experience Design: Which Fits You?',
+          excerpt: 'Both combine creativity and user empathy—here is how their day-to-day careers differ.',
+          body: 'Digital Marketing focuses on reaching audiences, testing campaign messaging, and optimizing conversion metrics across channels. User Experience Design focuses on structuring digital products—conducting user interviews, wireframing flows, and testing usability. If you love campaign growth and metrics, choose Digital Marketing; if you love shaping product screens and interactions, choose UX Design.'
+        }
+      ];
+
+      /* ================= STATE ================= */
+      const STORAGE_KEY = 'finduni_app_state_v1';
+      let state = loadState();
+      let authMode = 'signin'; // 'signin' | 'signup'
+      let activeMajorCat = 'Creative'; // visual initial state matches mockup; shows all 4 initially until clicked or filtered
+      let majorUserFiltered = false;
+      let majorSort = 'best';
+      let activeSchoolFilters = new Set();
+      let activeFeedbackCat = 'All feedbacks';
+      let feedbackPage = 1;
+      let quizState = { active: false, analyzing: false, completed: false, index: 0, answers: [] };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              isLoggedIn: Boolean(parsed.isLoggedIn),
+              userName: parsed.userName || 'Danish',
+              userEmail: parsed.userEmail || 'danish@student.finduni.vn',
+              savedMajors: Array.isArray(parsed.savedMajors) ? parsed.savedMajors : [],
+              savedSchools: Array.isArray(parsed.savedSchools) ? parsed.savedSchools : [],
+              traitScores: parsed.traitScores || null,
+              aiReport: parsed.aiReport || null,
+              customReviews: Array.isArray(parsed.customReviews) ? parsed.customReviews : []
+            };
+          }
+        } catch (e) {}
+        return {
+          isLoggedIn: false,
+          userName: 'Danish',
+          userEmail: 'danish@student.finduni.vn',
+          savedMajors: [],
+          savedSchools: [],
+          traitScores: null,
+          aiReport: null,
+          customReviews: []
+        };
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      /* ================= ROUTING & NAVBAR ================= */
+      const VALID_ROUTES = ['home', 'signin', 'test', 'majors', 'schools', 'feedback', 'blog'];
+
+      function getRouteFromHash() {
+        const hash = window.location.hash.replace('#', '').trim().toLowerCase();
+        return VALID_ROUTES.includes(hash) ? hash : 'home';
+      }
+
+      function navigate(route) {
+        if (!VALID_ROUTES.includes(route)) route = 'home';
+        if (window.location.hash !== '#' + route) {
+          window.location.hash = '#' + route;
+        }
+        renderRoute(route);
+      }
+
+      function renderRoute(route) {
+        document.querySelectorAll('.page-view').forEach(el => {
+          el.classList.toggle('active', el.id === 'view-' + route);
+        });
+
+        document.querySelectorAll('.nav-link[data-route]').forEach(link => {
+          const isMatch = ['majors', 'schools', 'blog', 'feedback'].includes(route) && link.dataset.route === route;
+          link.classList.toggle('active', isMatch);
+        });
+
+        document.getElementById('mobileDrawer').classList.remove('open');
+        renderNavbarActions(route);
+
+        if (route === 'majors') renderMajors();
+        if (route === 'schools') renderSchools();
+        if (route === 'feedback') renderFeedback();
+        if (route === 'blog') renderBlog();
+        if (route === 'test') renderTestView();
+
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      function renderNavbarActions(route) {
+        const container = document.getElementById('navActions');
+        if (!state.isLoggedIn) {
+          container.innerHTML = `
+            <button type="button" class="btn-nav-signin ${route === 'signin' ? 'active' : ''}" data-nav="signin">Sign in</button>
+            <button type="button" class="btn-nav-taketest" data-nav="test">Take test</button>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="user-pill-wrap">
+              <button type="button" class="user-pill" id="userPillBtn" aria-expanded="false">
+                <span class="user-avatar-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                <span>${escapeHtml(state.userName)}</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="user-dropdown" id="userDropdown">
+                <div class="user-dropdown-header">
+                  <div class="user-dropdown-name">${escapeHtml(state.userName)}</div>
+                  <div class="user-dropdown-email">${escapeHtml(state.userEmail)}</div>
+                </div>
+                <button type="button" class="user-dropdown-item" data-nav="test">Personality Test</button>
+                <button type="button" class="user-dropdown-item" data-nav="majors">
+                  <span>Saved Majors</span>
+                  <span class="dropdown-count">${state.savedMajors.length}</span>
+                </button>
+                <button type="button" class="user-dropdown-item" data-nav="schools">
+                  <span>Saved Schools</span>
+                  <span class="dropdown-count">${state.savedSchools.length}</span>
+                </button>
+                <button type="button" class="user-dropdown-item danger" id="signOutBtn">Sign out</button>
+              </div>
+            </div>
+          `;
+          const pillBtn = document.getElementById('userPillBtn');
+          const dropdown = document.getElementById('userDropdown');
+          pillBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = dropdown.classList.toggle('open');
+            pillBtn.setAttribute('aria-expanded', String(isOpen));
+          });
+          document.getElementById('signOutBtn').addEventListener('click', () => {
+            state.isLoggedIn = false;
+            saveState();
+            showToast('Signed out');
+            navigate('home');
+          });
+        }
+      }
+
+      /* ================= HOME INTERACTIONS ================= */
+      const PREVIEW_RECS = [
+        [
+          { id: 'multimedia-communication', label: 'Multimedia Communication', icon: 'megaphone' },
+          { id: 'digital-marketing', label: 'Digital Marketing', icon: 'chart' },
+          { id: 'ux-design', label: 'User Experience Design', icon: 'code' }
+        ],
+        [
+          { id: 'digital-marketing', label: 'Digital Marketing', icon: 'chart' },
+          { id: 'business-administration', label: 'Business Administration', icon: 'briefcase' },
+          { id: 'ux-design', label: 'User Experience Design', icon: 'code' }
+        ],
+        [
+          { id: 'multimedia-communication', label: 'Multimedia Communication', icon: 'megaphone' },
+          { id: 'business-administration', label: 'Business Administration', icon: 'briefcase' },
+          { id: 'digital-marketing', label: 'Digital Marketing', icon: 'chart' }
+        ],
+        [
+          { id: 'ux-design', label: 'User Experience Design', icon: 'code' },
+          { id: 'digital-marketing', label: 'Digital Marketing', icon: 'chart' },
+          { id: 'multimedia-communication', label: 'Multimedia Communication', icon: 'megaphone' }
+        ]
+      ];
+
+      document.getElementById('homePreviewOptions').addEventListener('click', (e) => {
+        const btn = e.target.closest('.preview-option');
+        if (!btn) return;
+        document.querySelectorAll('#homePreviewOptions .preview-option').forEach(o => o.classList.remove('selected'));
+        btn.classList.add('selected');
+        const idx = Number(btn.dataset.previewIdx) || 0;
+        const recs = PREVIEW_RECS[idx] || PREVIEW_RECS[0];
+        const listEl = document.querySelector('.preview-rec-list');
+        if (listEl) {
+          listEl.innerHTML = recs.map(r => `
+            <button class="preview-rec-item" type="button" data-open-major="${r.id}">
+              <span class="preview-rec-icon">${getMajorIconSvg(r.icon).replace('width="24" height="24"', 'width="15" height="15"')}</span>
+              <span class="preview-rec-label">${escapeHtml(r.label)}</span>
+              <span class="preview-rec-chevron">&rsaquo;</span>
+            </button>
+          `).join('');
+          listEl.querySelectorAll('[data-open-major]').forEach(item => {
+            item.addEventListener('click', () => {
+              navigate('majors');
+              setTimeout(() => openMajorModal(item.dataset.openMajor), 50);
+            });
+          });
+        }
+      });
+
+      document.querySelectorAll('[data-open-major]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const majorId = btn.dataset.openMajor;
+          navigate('majors');
+          setTimeout(() => openMajorModal(majorId), 50);
+        });
+      });
+
+      /* ================= SIGN IN / SIGN UP ================= */
+      function updateAuthModeUI() {
+        const isSignup = authMode === 'signup';
+        const emailEl = document.getElementById('authEmail');
+        const pwdEl = document.getElementById('authPassword');
+        if (isSignup) {
+          emailEl.value = '';
+          pwdEl.value = '';
+        } else {
+          if (!emailEl.value.trim()) emailEl.value = 'danish@finduni.vn';
+          if (!pwdEl.value.trim()) pwdEl.value = 'finduni2026';
+        }
+        document.getElementById('authHeadline').textContent = isSignup ? 'Create your account' : 'Welcome back';
+        document.getElementById('authSubtitle').textContent = isSignup
+          ? 'Join FINDuni to save your personality test results, major matches, and school list.'
+          : 'Sign in to continue your personality test, save major suggestions, and view school recommendations.';
+        document.getElementById('fullNameGroup').style.display = isSignup ? 'block' : 'none';
+        document.getElementById('authSubmitBtn').textContent = isSignup ? 'Create account' : 'Sign in';
+        document.getElementById('authSidePrompt').innerHTML = isSignup
+          ? 'Already have an account? <button type="button" class="link-purple" id="toggleAuthModeLeft">Sign in</button>'
+          : 'New here? <button type="button" class="link-purple" id="toggleAuthModeLeft">Create an account</button>';
+        document.getElementById('authCardFooter').innerHTML = isSignup
+          ? 'Already have an account? <button type="button" class="link-purple" id="toggleAuthModeCard">Sign in</button>'
+          : 'Don\'t have an account? <button type="button" class="link-purple" id="toggleAuthModeCard">Sign up</button>';
+
+        document.getElementById('toggleAuthModeLeft').addEventListener('click', toggleAuthMode);
+        document.getElementById('toggleAuthModeCard').addEventListener('click', toggleAuthMode);
+      }
+
+      function toggleAuthMode() {
+        authMode = authMode === 'signin' ? 'signup' : 'signin';
+        updateAuthModeUI();
+      }
+
+      document.getElementById('toggleAuthModeLeft').addEventListener('click', toggleAuthMode);
+      document.getElementById('toggleAuthModeCard').addEventListener('click', toggleAuthMode);
+
+      document.getElementById('togglePasswordBtn').addEventListener('click', () => {
+        const pwd = document.getElementById('authPassword');
+        pwd.type = pwd.type === 'password' ? 'text' : 'password';
+      });
+
+      document.getElementById('forgotPasswordBtn').addEventListener('click', () => {
+        openModal(`
+          <div class="modal-header">
+            <div>
+              <h2 style="font-size:20px;font-weight:800;">Reset password</h2>
+              <p style="font-size:13.5px;color:var(--text-secondary);margin-top:4px;">Enter your email address and we will send reset instructions.</p>
+            </div>
+            <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+          </div>
+          <form id="resetPwdForm">
+            <div class="form-group">
+              <label class="form-label" for="resetEmailInput">Email address</label>
+              <input class="form-input-plain" id="resetEmailInput" type="email" placeholder="danish@student.finduni.vn" required />
+            </div>
+            <button type="submit" class="btn-full-yellow">Send reset link</button>
+          </form>
+        `);
+        document.getElementById('resetPwdForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          closeModal();
+          showToast('Password reset instructions sent!');
+        });
+      });
+
+      function completeSignIn(name, email) {
+        state.isLoggedIn = true;
+        state.userName = name || 'Danish';
+        state.userEmail = email || 'danish@student.finduni.vn';
+        saveState();
+        showToast('Welcome, ' + state.userName + '!');
+        navigate('test');
+      }
+
+      document.getElementById('authForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailVal = document.getElementById('authEmail').value.trim();
+        const nameInput = document.getElementById('authFullName').value.trim();
+        const derivedName = nameInput || (emailVal.includes('@') ? capitalize(emailVal.split('@')[0]) : 'Danish');
+        completeSignIn(derivedName === 'Student' ? 'Danish' : derivedName, emailVal || 'danish@student.finduni.vn');
+      });
+
+      document.getElementById('googleAuthBtn').addEventListener('click', () => {
+        completeSignIn('Danish', 'danish@gmail.com');
+      });
+
+      document.getElementById('appleAuthBtn').addEventListener('click', () => {
+        completeSignIn('Danish', 'danish@icloud.com');
+      });
+
+      /* ================= PERSONALITY TEST & AI ENGINE ================= */
+      const AI_TRAIT_LEXICON = {
+        Creative: [
+          { kw: 'creative', label: 'Creativity' }, { kw: 'design', label: 'Design' },
+          { kw: 'storytelling', label: 'Storytelling' }, { kw: 'story', label: 'Storytelling' },
+          { kw: 'media', label: 'Media' }, { kw: 'video', label: 'Video' },
+          { kw: 'poster', label: 'Visual Poster' }, { kw: 'visual', label: 'Visuals' },
+          { kw: 'art', label: 'Art', exact: true }, { kw: 'content', label: 'Content' },
+          { kw: 'sketch', label: 'Sketching' }, { kw: 'brand', label: 'Branding' },
+          { kw: 'campaign', label: 'Campaigns' }, { kw: 'idea', label: 'Ideas' },
+          { kw: 'sáng tạo', label: 'Sáng tạo' }, { kw: 'thiết kế', label: 'Thiết kế' },
+          { kw: 'truyền thông', label: 'Truyền thông' }, { kw: 'nội dung', label: 'Nội dung' }
+        ],
+        Analytical: [
+          { kw: 'data', label: 'Data' }, { kw: 'analy', label: 'Analysis' },
+          { kw: 'logic', label: 'Logic' }, { kw: 'research', label: 'Research' },
+          { kw: 'market', label: 'Marketing' }, { kw: 'strategy', label: 'Strategy' },
+          { kw: 'metric', label: 'Metrics' }, { kw: 'finance', label: 'Finance' },
+          { kw: 'business', label: 'Business' }, { kw: 'seo', label: 'SEO', exact: true },
+          { kw: 'growth', label: 'Growth' }, { kw: 'insight', label: 'Insights' },
+          { kw: 'optimize', label: 'Optimization' }, { kw: 'economics', label: 'Economics' },
+          { kw: 'phân tích', label: 'Phân tích' }, { kw: 'dữ liệu', label: 'Dữ liệu' },
+          { kw: 'chiến lược', label: 'Chiến lược' }, { kw: 'kinh doanh', label: 'Kinh doanh' }
+        ],
+        Social: [
+          { kw: 'team', label: 'Teamwork' }, { kw: 'people', label: 'People' },
+          { kw: 'lead', label: 'Leadership' }, { kw: 'collaborat', label: 'Collaboration' },
+          { kw: 'communicat', label: 'Communication' }, { kw: 'present', label: 'Presenting' },
+          { kw: 'club', label: 'Club Activity' }, { kw: 'event', label: 'Events' },
+          { kw: 'mentor', label: 'Mentorship' }, { kw: 'community', label: 'Community' },
+          { kw: 'manage', label: 'Management' }, { kw: 'organize', label: 'Organizing' },
+          { kw: 'international', label: 'International' }, { kw: 'user', label: 'User Empathy' },
+          { kw: 'nhóm', label: 'Làm việc nhóm' }, { kw: 'lãnh đạo', label: 'Lãnh đạo' },
+          { kw: 'giao tiếp', label: 'Giao tiếp' }, { kw: 'cộng đồng', label: 'Cộng đồng' }
+        ],
+        Technology: [
+          { kw: 'tech', label: 'Technology' }, { kw: 'ux', label: 'UX', exact: true },
+          { kw: 'ui', label: 'UI', exact: true }, { kw: 'app', label: 'Apps', exact: true },
+          { kw: 'web', label: 'Web', exact: true }, { kw: 'code', label: 'Coding' },
+          { kw: 'software', label: 'Software' }, { kw: 'digital', label: 'Digital' },
+          { kw: 'prototype', label: 'Prototyping' }, { kw: 'product', label: 'Product' },
+          { kw: 'ai', label: 'Smart Systems', exact: true }, { kw: 'robot', label: 'Robotics' },
+          { kw: 'system', label: 'Systems' }, { kw: 'engineer', label: 'Engineering' },
+          { kw: 'interface', label: 'Interfaces' }, { kw: 'platform', label: 'Platforms' },
+          { kw: 'công nghệ', label: 'Công nghệ' }, { kw: 'phần mềm', label: 'Phần mềm' },
+          { kw: 'ứng dụng', label: 'Ứng dụng' }, { kw: 'lập trình', label: 'Lập trình' }
+        ]
+      };
+
+      function textMatchesLexiconItem(lowerText, item) {
+        if (item.exact) {
+          const escaped = item.kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          return new RegExp('\\b' + escaped + '\\b', 'i').test(lowerText);
+        }
+        return lowerText.includes(item.kw);
+      }
+
+      const ARCHETYPES = {
+        'Creative+Technology': {
+          title: 'The Digital Experience Creator',
+          desc: 'You blend imaginative storytelling with practical digital craftsmanship—ideal for shaping intuitive apps, interactive media, and user-first products.'
+        },
+        'Creative+Analytical': {
+          title: 'The Creative Growth Strategist',
+          desc: 'You connect original campaign ideas with measurable audience insights—thriving where creative branding meets digital performance.'
+        },
+        'Creative+Social': {
+          title: 'The Expressive Storyteller',
+          desc: 'You energize people through visual narratives, events, and multimedia communication that resonate across communities.'
+        },
+        'Analytical+Technology': {
+          title: 'The Data-Driven Innovator',
+          desc: 'You enjoy breaking down complex systems, testing digital tools, and turning structured insights into smart solutions.'
+        },
+        'Analytical+Social': {
+          title: 'The Strategic Organizer',
+          desc: 'You combine clear decision-making with strong leadership and coordination—well suited for modern business management and operations.'
+        },
+        'Social+Technology': {
+          title: 'The Human-Centered Tech Leader',
+          desc: 'You bridge people and technology—translating real user needs into collaborative digital products and meaningful team outcomes.'
+        }
+      };
+
+      function getArchetype(traitA, traitB) {
+        const key1 = traitA + '+' + traitB;
+        const key2 = traitB + '+' + traitA;
+        return ARCHETYPES[key1] || ARCHETYPES[key2] || ARCHETYPES['Creative+Technology'];
+      }
+
+      function runAiAnalysis(answers) {
+        const mcqCounts = { Creative: 0, Analytical: 0, Social: 0, Technology: 0 };
+        const openCounts = { Creative: 0, Analytical: 0, Social: 0, Technology: 0 };
+        const matchedKeywords = [];
+
+        QUIZ_QUESTIONS.forEach((qObj, idx) => {
+          const ans = answers[idx];
+          if (qObj.type === 'mcq' && ans !== null && qObj.options[ans]) {
+            mcqCounts[qObj.options[ans].trait] += 1;
+          }
+        });
+
+        const essayTexts = QUIZ_QUESTIONS
+          .map((qObj, idx) => (qObj.type === 'open' ? String(answers[idx] || '') : ''))
+          .filter(Boolean);
+        const combinedEssay = essayTexts.join(' ').toLowerCase();
+
+        Object.entries(AI_TRAIT_LEXICON).forEach(([trait, items]) => {
+          items.forEach(item => {
+            if (textMatchesLexiconItem(combinedEssay, item)) {
+              openCounts[trait] += 1;
+              if (matchedKeywords.length < 6 && !matchedKeywords.includes(item.label)) {
+                matchedKeywords.push(item.label);
+              }
+            }
+          });
+        });
+
+        // Blend 65% MCQ + 35% Open-Ended semantic signals
+        const scores = {};
+        ['Creative', 'Analytical', 'Social', 'Technology'].forEach(trait => {
+          const mcqNorm = mcqCounts[trait] / 7; // 0..1
+          const openNorm = Math.min(1, openCounts[trait] / 5); // 0..1
+          const rawScore = 54 + (mcqNorm * 30) + (openNorm * 16);
+          scores[trait] = Math.min(98, Math.max(52, Math.round(rawScore)));
+        });
+
+        const sortedTraits = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+        const top1 = sortedTraits[0][0];
+        const top2 = sortedTraits[1][0];
+        const archetype = getArchetype(top1, top2);
+
+        const rankedMajors = MAJORS_DATA.map(m => {
+          const avg = m.categories.reduce((sum, c) => sum + (scores[c] || 75), 0) / m.categories.length;
+          return {
+            id: m.id,
+            name: m.name,
+            match: Math.min(99, Math.max(76, Math.round((m.baseMatch * 0.55) + (avg * 0.45)))),
+            recommendedSchools: m.recommendedSchools
+          };
+        }).sort((a, b) => b.match - a.match);
+
+        const topMajor = rankedMajors[0];
+        const prefersEnglish = /international|english|global|quốc tế|tiếng anh/i.test(combinedEssay);
+        const suggestedSchoolName = topMajor.recommendedSchools[0] || 'Vietnam National University, Hanoi';
+        const suggestedSchool = SCHOOLS_DATA.find(s => s.name === suggestedSchoolName) || SCHOOLS_DATA[0];
+
+        const essayInsights = [
+          {
+            label: 'Strengths from Past Experience (Q8)',
+            text: buildEssayObservation(String(answers[7] || ''), openCounts, 'experience')
+          },
+          {
+            label: 'Career Curiosity Signal (Q9)',
+            text: buildEssayObservation(String(answers[8] || ''), openCounts, 'curiosity')
+          },
+          {
+            label: 'Work Environment & Goals (Q10)',
+            text: buildEssayObservation(String(answers[9] || ''), openCounts, 'environment')
+          }
+        ];
+
+        const themes = matchedKeywords.length > 0
+          ? matchedKeywords
+          : [top1 + ' thinking', top2 + ' orientation', 'Goal-driven learning'];
+
+        const summary = `Based on your 7 preference selections and 3 written reflections, your strongest dimensions are ${top1} (${scores[top1]}%) and ${top2} (${scores[top2]}%), pointing toward ${topMajor.name} (${topMajor.match}% match) and ${rankedMajors[1].name} (${rankedMajors[1].match}% match).` +
+          (prefersEnglish ? ' Your responses also highlight an interest in international or English-friendly university environments.' : '');
+
+        return {
+          generatedAt: new Date().toLocaleString(),
+          scores,
+          topTraits: [top1, top2],
+          archetype,
+          summary,
+          themes,
+          essayInsights,
+          topMajors: rankedMajors.slice(0, 2),
+          suggestedSchool: {
+            id: suggestedSchool.id,
+            name: suggestedSchool.name,
+            district: suggestedSchool.district,
+            reason: prefersEnglish
+              ? `Strong in ${topMajor.name} with English-friendly academic tracks.`
+              : `Top Hanoi match for ${topMajor.name} in ${suggestedSchool.district}.`
+          }
+        };
+      }
+
+      function buildEssayObservation(text, counts, mode) {
+        const clean = text.trim();
+        const lower = clean.toLowerCase();
+        const snippet = clean.length > 72 ? clean.slice(0, 69).trim() + '...' : clean;
+        const found = [];
+        Object.entries(AI_TRAIT_LEXICON).forEach(([trait, items]) => {
+          if (items.some(item => textMatchesLexiconItem(lower, item))) found.push(trait);
+        });
+        const traitText = found.length > 0 ? found.join(' & ') : 'balanced adaptability';
+        if (mode === 'experience') {
+          return `Detected ${traitText} in how you described "${snippet}" — showing initiative when taking ownership of real tasks.`;
+        }
+        if (mode === 'curiosity') {
+          return `Your career shadow choice ("${snippet}") signals genuine curiosity around ${traitText} workflows.`;
+        }
+        return `Your future vision ("${snippet}") aligns well with ${traitText}-oriented university clubs and career paths.`;
+      }
+
+      document.getElementById('startQuizBtn').addEventListener('click', () => {
+        quizState = {
+          active: true,
+          analyzing: false,
+          completed: false,
+          index: 0,
+          answers: QUIZ_QUESTIONS.map(q => (q.type === 'open' ? '' : null))
+        };
+        renderTestView();
+      });
+
+      document.getElementById('viewSavedReportBtn').addEventListener('click', () => {
+        if (!state.aiReport) return;
+        quizState.active = false;
+        quizState.analyzing = false;
+        quizState.completed = true;
+        renderTestView();
+      });
+
+      function renderTestView() {
+        const intro = document.getElementById('testIntroView');
+        const runner = document.getElementById('testRunnerView');
+        const savedBtn = document.getElementById('viewSavedReportBtn');
+        if (savedBtn) {
+          savedBtn.style.display = state.aiReport ? 'inline-flex' : 'none';
+        }
+
+        if (!quizState.active && !quizState.analyzing && !quizState.completed) {
+          intro.style.display = 'block';
+          runner.style.display = 'none';
+          return;
+        }
+
+        intro.style.display = 'none';
+        runner.style.display = 'block';
+
+        if (quizState.analyzing) {
+          runner.innerHTML = `
+            <div class="ai-analyzing-card">
+              <div class="ai-pulse-badge">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.8L20 10.8l-5.2 3.7L16.5 21 12 17.5 7.5 21l1.7-6.5L4 10.8l6.1-2L12 3z"/></svg>
+              </div>
+              <h2 style="font-size:23px;font-weight:800;margin-bottom:8px;">Building your personalized career profile...</h2>
+              <p style="font-size:14px;color:var(--text-secondary);">Combining your 7 preference selections with your 3 written reflections.</p>
+              <div class="ai-step-list">
+                <div class="ai-step-item done" id="aiStep1">1. Reviewing your 7 preference selections</div>
+                <div class="ai-step-item" id="aiStep2">2. Synthesizing themes &amp; strengths from your 3 written reflections</div>
+                <div class="ai-step-item" id="aiStep3">3. Matching your profile with majors &amp; Hanoi universities</div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (quizState.completed && state.aiReport) {
+          const rep = state.aiReport;
+          runner.innerHTML = `
+            <div class="ai-report-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:6px;">
+                <div class="eyebrow" style="margin-bottom:0;">PERSONALITY &amp; CAREER REPORT</div>
+                <span class="quiz-step-badge">Based on 7 Choices + 3 Reflections</span>
+              </div>
+              <h2 style="font-size:28px;font-weight:800;margin-bottom:6px;">Your Personalized Career Profile</h2>
+
+              <div class="ai-archetype-banner">
+                <div class="ai-archetype-title">${escapeHtml(rep.archetype.title)}</div>
+                <p class="ai-summary-text">${escapeHtml(rep.archetype.desc)}</p>
+                <p class="ai-summary-text" style="margin-top:8px;color:var(--text-primary);font-weight:500;">${escapeHtml(rep.summary)}</p>
+              </div>
+
+              <div class="modal-section-title" style="margin-top:0;">Trait Breakdown</div>
+              <div class="trait-bars" style="margin-top:8px;margin-bottom:18px;">
+                ${Object.entries(rep.scores).map(([trait, val]) => `
+                  <div class="trait-bar-box">
+                    <div class="trait-bar-head"><span>${escapeHtml(trait)}</span><span style="color:var(--purple);">${val}%</span></div>
+                    <div class="trait-track"><div class="trait-fill" style="width:${val}%;"></div></div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="modal-section-title">Key Themes from Your Written Reflections</div>
+              <div class="ai-themes-row">
+                ${rep.themes.map(t => `<span class="ai-theme-pill">${escapeHtml(t)}</span>`).join('')}
+              </div>
+
+              <div class="modal-section-title">Key Takeaways from Your Written Responses</div>
+              <div class="ai-insights-list">
+                ${rep.essayInsights.map(item => `
+                  <div class="ai-insight-box">
+                    <strong>${escapeHtml(item.label)}:</strong> ${escapeHtml(item.text)}
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="modal-section-title">Top Recommended Majors &amp; Hanoi University</div>
+              <div class="ai-top-matches-grid">
+                ${rep.topMajors.map(m => `
+                  <div class="ai-match-mini">
+                    <div>
+                      <div style="font-size:14.5px;font-weight:700;color:var(--text-primary);">${escapeHtml(m.name)}</div>
+                      <span class="match-badge" style="display:inline-block;margin-top:4px;">${m.match}% match</span>
+                    </div>
+                    <button type="button" class="btn-outline-card" data-report-major="${m.id}" style="padding:6px 12px;font-size:12px;">Details &rarr;</button>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="ai-insight-box" style="margin-bottom:24px;background:#F6F5FE;border-color:#E3DFFB;">
+                <strong>Recommended Hanoi University:</strong> ${escapeHtml(rep.suggestedSchool.name)} (${escapeHtml(rep.suggestedSchool.district)}) &mdash; ${escapeHtml(rep.suggestedSchool.reason)}
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button type="button" class="btn-primary-yellow" data-nav="majors">Explore All Major Suggestions &rarr;</button>
+                  <button type="button" class="btn-outline-purple" data-nav="schools" style="padding:12px 18px;">View Hanoi Schools &rarr;</button>
+                </div>
+                <button type="button" class="btn-outline-neutral" id="retakeQuizBtn">Retake test</button>
+              </div>
+            </div>
+          `;
+
+          runner.querySelectorAll('[data-report-major]').forEach(btn => {
+            btn.addEventListener('click', () => openMajorModal(btn.dataset.reportMajor));
+          });
+
+          document.getElementById('retakeQuizBtn').addEventListener('click', () => {
+            quizState = {
+              active: true,
+              analyzing: false,
+              completed: false,
+              index: 0,
+              answers: QUIZ_QUESTIONS.map(q => (q.type === 'open' ? '' : null))
+            };
+            renderTestView();
+          });
+          return;
+        }
+
+        const qObj = QUIZ_QUESTIONS[quizState.index];
+        const pct = Math.round(((quizState.index + 1) / QUIZ_QUESTIONS.length) * 100);
+        const currentAnswer = quizState.answers[quizState.index];
+        const isOpen = qObj.type === 'open';
+        const partLabel = isOpen ? 'Part 2 • Open-Ended Reflection' : 'Part 1 • Multiple Choice';
+
+        runner.innerHTML = `
+          <div class="quiz-runner-card">
+            <div class="quiz-top-bar">
+              <div>
+                <span class="quiz-step-badge">Question ${quizState.index + 1} of ${QUIZ_QUESTIONS.length}</span>
+                <span class="quiz-part-tag">${partLabel}</span>
+              </div>
+              <button type="button" class="btn-outline-neutral" id="cancelQuizBtn" style="padding:6px 12px;font-size:12px;">Back to overview</button>
+            </div>
+            <div class="quiz-progress-track">
+              <div class="quiz-progress-fill" style="width:${pct}%"></div>
+            </div>
+            <div class="quiz-question-text">${escapeHtml(qObj.q)}</div>
+            ${isOpen ? `
+              <div>
+                <textarea class="quiz-textarea" id="quizOpenInput" placeholder="${escapeHtml(qObj.placeholder)}">${escapeHtml(currentAnswer || '')}</textarea>
+                <div class="quiz-open-meta">
+                  <span id="quizCharCount">${(currentAnswer || '').trim().length} characters (min 10)</span>
+                  <button type="button" class="quiz-sample-btn" id="fillSampleAnswerBtn">Fill sample answer</button>
+                </div>
+              </div>
+            ` : `
+              <div class="quiz-options-list">
+                ${qObj.options.map((opt, idx) => `
+                  <button type="button" class="quiz-option-btn ${currentAnswer === idx ? 'selected' : ''}" data-quiz-opt="${idx}">
+                    <span class="radio-dot"></span>
+                    <span>${escapeHtml(opt.text)}</span>
+                  </button>
+                `).join('')}
+              </div>
+            `}
+            <div class="quiz-nav-footer">
+              <button type="button" class="btn-outline-neutral" id="quizPrevBtn" ${quizState.index === 0 ? 'disabled style="opacity:0.45;cursor:default;"' : ''}>&larr; Previous</button>
+              <button type="button" class="btn-primary-yellow" id="quizNextBtn" style="padding:10px 22px;font-size:14px;">
+                ${quizState.index === QUIZ_QUESTIONS.length - 1 ? 'View My Results &rarr;' : 'Next question &rarr;'}
+              </button>
+            </div>
+          </div>
+        `;
+
+        if (isOpen) {
+          const textarea = document.getElementById('quizOpenInput');
+          const countEl = document.getElementById('quizCharCount');
+          textarea.focus();
+          textarea.addEventListener('input', () => {
+            quizState.answers[quizState.index] = textarea.value;
+            countEl.textContent = `${textarea.value.trim().length} characters (min 10)`;
+          });
+          document.getElementById('fillSampleAnswerBtn').addEventListener('click', () => {
+            textarea.value = qObj.sampleAnswer;
+            quizState.answers[quizState.index] = qObj.sampleAnswer;
+            countEl.textContent = `${qObj.sampleAnswer.trim().length} characters (min 10)`;
+          });
+        } else {
+          runner.querySelectorAll('[data-quiz-opt]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              quizState.answers[quizState.index] = Number(btn.dataset.quizOpt);
+              renderTestView();
+            });
+          });
+        }
+
+        document.getElementById('cancelQuizBtn').addEventListener('click', () => {
+          quizState.active = false;
+          quizState.analyzing = false;
+          quizState.completed = false;
+          renderTestView();
+        });
+
+        document.getElementById('quizPrevBtn').addEventListener('click', () => {
+          if (quizState.index > 0) {
+            quizState.index--;
+            renderTestView();
+          }
+        });
+
+        document.getElementById('quizNextBtn').addEventListener('click', () => {
+          const val = quizState.answers[quizState.index];
+          if (isOpen) {
+            if (!val || val.trim().length < 10) {
+              showToast('Please write at least 10 characters to continue');
+              return;
+            }
+          } else if (val === null) {
+            showToast('Please select an answer to continue');
+            return;
+          }
+
+          if (quizState.index < QUIZ_QUESTIONS.length - 1) {
+            quizState.index++;
+            renderTestView();
+          } else {
+            quizState.active = false;
+            quizState.analyzing = true;
+            renderTestView();
+
+            setTimeout(() => {
+              const s2 = document.getElementById('aiStep2');
+              if (s2) s2.classList.add('done');
+            }, 450);
+            setTimeout(() => {
+              const s3 = document.getElementById('aiStep3');
+              if (s3) s3.classList.add('done');
+            }, 950);
+            setTimeout(() => {
+              const report = runAiAnalysis(quizState.answers);
+              state.traitScores = report.scores;
+              state.aiReport = report;
+              saveState();
+              quizState.analyzing = false;
+              quizState.completed = true;
+              renderTestView();
+            }, 1450);
+          }
+        });
+      }
+
+      function getMajorMatch(major) {
+        if (!state.traitScores) return major.baseMatch;
+        const avg = major.categories.reduce((sum, c) => sum + (state.traitScores[c] || 75), 0) / major.categories.length;
+        return Math.min(99, Math.max(76, Math.round((major.baseMatch * 0.55) + (avg * 0.45))));
+      }
+
+      /* ================= MAJORS VIEW ================= */
+      document.getElementById('majorFilterPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        const cat = btn.dataset.majorCat;
+        if (majorUserFiltered && activeMajorCat === cat) {
+          majorUserFiltered = false;
+        } else {
+          activeMajorCat = cat;
+          majorUserFiltered = true;
+        }
+        document.querySelectorAll('#majorFilterPills .filter-pill').forEach(p => {
+          p.classList.toggle('active', majorUserFiltered ? p.dataset.majorCat === activeMajorCat : p.dataset.majorCat === 'Creative');
+        });
+        renderMajors();
+      });
+
+      document.getElementById('majorSortSelect').addEventListener('change', (e) => {
+        majorSort = e.target.value;
+        renderMajors();
+      });
+
+      function getMajorIconSvg(type) {
+        if (type === 'megaphone') {
+          return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>';
+        }
+        if (type === 'chart') {
+          return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>';
+        }
+        if (type === 'code') {
+          return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
+        }
+        return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>';
+      }
+
+      function renderMajors() {
+        let items = MAJORS_DATA.map(m => ({ ...m, match: getMajorMatch(m) }));
+
+        if (majorUserFiltered) {
+          items = items.filter(m => m.categories.includes(activeMajorCat));
+        }
+
+        if (majorSort === 'best') {
+          items.sort((a, b) => b.match - a.match);
+        } else if (majorSort === 'alpha') {
+          items.sort((a, b) => a.name.localeCompare(b.name));
+        } else if (majorSort === 'saved') {
+          items.sort((a, b) => (state.savedMajors.includes(b.id) ? 1 : 0) - (state.savedMajors.includes(a.id) ? 1 : 0) || b.match - a.match);
+        }
+
+        const listEl = document.getElementById('majorsList');
+        listEl.innerHTML = items.map(m => `
+          <article class="major-card">
+            <div class="major-left">
+              <div class="major-icon-box ${m.iconTheme === 'amber' ? 'amber' : ''}">
+                ${getMajorIconSvg(m.iconType)}
+              </div>
+              <div>
+                <div class="major-title-row">
+                  <h2 class="major-name">${escapeHtml(m.name)}</h2>
+                  <span class="match-badge">${m.match}% match</span>
+                </div>
+                <p class="major-desc">${escapeHtml(m.desc)}</p>
+              </div>
+            </div>
+
+            <div class="major-meta">
+              <div class="major-meta-line">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span><strong>Best for:</strong> ${escapeHtml(m.bestFor)}</span>
+              </div>
+              <div class="major-meta-line">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                <span><strong>Key skills:</strong> ${escapeHtml(m.keySkills)}</span>
+              </div>
+              <div class="major-meta-line">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                <span><strong>Career paths:</strong> ${escapeHtml(m.careerPaths)}</span>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" class="btn-outline-card" data-major-detail="${m.id}">
+                View details &rarr;
+              </button>
+            </div>
+          </article>
+        `).join('');
+
+        listEl.querySelectorAll('[data-major-detail]').forEach(btn => {
+          btn.addEventListener('click', () => openMajorModal(btn.dataset.majorDetail));
+        });
+      }
+
+      function openMajorModal(majorId) {
+        const major = MAJORS_DATA.find(m => m.id === majorId);
+        if (!major) return;
+        const match = getMajorMatch(major);
+        const isSaved = state.savedMajors.includes(major.id);
+
+        openModal(`
+          <div class="modal-header">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="major-icon-box ${major.iconTheme === 'amber' ? 'amber' : ''}">${getMajorIconSvg(major.iconType)}</div>
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <h2 style="font-size:20px;font-weight:800;">${escapeHtml(major.name)}</h2>
+                  <span class="match-badge">${match}% match</span>
+                </div>
+                <p style="font-size:13px;color:var(--text-secondary);margin-top:2px;">${escapeHtml(major.bestFor)}</p>
+              </div>
+            </div>
+            <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+          </div>
+          <p style="font-size:14px;line-height:1.6;color:var(--text-secondary);">${escapeHtml(major.overview)}</p>
+          <div class="modal-section-title">Core Curriculum</div>
+          <div class="modal-pill-list">
+            ${major.curriculum.map(c => `<span class="modal-pill">${escapeHtml(c)}</span>`).join('')}
+          </div>
+          <div class="modal-section-title">Top Hanoi Universities Offering This Track</div>
+          <p style="font-size:13.5px;color:var(--text-primary);font-weight:600;">${escapeHtml(major.recommendedSchools.join(' • '))}</p>
+          <div class="modal-section-title">Typical Graduate Outlook</div>
+          <p style="font-size:13.5px;color:var(--text-secondary);">${escapeHtml(major.salaryRange)}</p>
+          <div class="modal-actions-row">
+            <button type="button" class="btn-outline-neutral" id="toggleSaveMajorBtn">
+              ${isSaved ? 'Saved to profile' : 'Save major'}
+            </button>
+            <button type="button" class="btn-primary-yellow" id="majorToSchoolsBtn" style="padding:10px 18px;font-size:13.5px;">
+              Explore Hanoi schools &rarr;
+            </button>
+          </div>
+        `);
+
+        document.getElementById('toggleSaveMajorBtn').addEventListener('click', () => {
+          if (state.savedMajors.includes(major.id)) {
+            state.savedMajors = state.savedMajors.filter(id => id !== major.id);
+            showToast('Removed from saved majors');
+          } else {
+            state.savedMajors.push(major.id);
+            showToast('Saved ' + major.name);
+          }
+          saveState();
+          renderNavbarActions(getRouteFromHash());
+          openMajorModal(major.id);
+        });
+
+        document.getElementById('majorToSchoolsBtn').addEventListener('click', () => {
+          closeModal();
+          navigate('schools');
+        });
+      }
+
+      /* ================= SCHOOLS VIEW ================= */
+      document.getElementById('schoolFilterChips').addEventListener('click', (e) => {
+        const chip = e.target.closest('.school-chip');
+        if (!chip) return;
+        const key = chip.dataset.schoolFilter;
+        if (activeSchoolFilters.has(key)) {
+          activeSchoolFilters.delete(key);
+        } else {
+          if (key === 'Public') activeSchoolFilters.delete('Private');
+          if (key === 'Private') activeSchoolFilters.delete('Public');
+          activeSchoolFilters.add(key);
+        }
+        document.querySelectorAll('#schoolFilterChips .school-chip').forEach(c => {
+          c.classList.toggle('active', activeSchoolFilters.has(c.dataset.schoolFilter));
+        });
+        renderSchools();
+      });
+
+      document.querySelectorAll('[data-criteria]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('expanded');
+        });
+      });
+
+      function renderSchoolCrest(school) {
+        return `
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <circle cx="22" cy="22" r="20" fill="${school.crestAccent}" stroke="${school.crestColor}" stroke-width="1.6"/>
+            <circle cx="22" cy="22" r="15.5" fill="#FFFFFF" stroke="${school.crestColor}" stroke-width="1" stroke-opacity="0.35"/>
+            <text x="22" y="25" text-anchor="middle" font-size="9" font-weight="800" fill="${school.crestColor}" font-family="Plus Jakarta Sans, sans-serif">${school.crestAbbr}</text>
+          </svg>
+        `;
+      }
+
+      function renderSchools() {
+        let schools = SCHOOLS_DATA;
+        if (activeSchoolFilters.size === 0) {
+          // Match mockup default view: 4 curated public universities in Hanoi
+          schools = SCHOOLS_DATA.filter(s => s.type === 'Public');
+        } else {
+          schools = SCHOOLS_DATA.filter(s => {
+            if (activeSchoolFilters.has('Public') && s.type !== 'Public') return false;
+            if (activeSchoolFilters.has('Private') && s.type !== 'Private') return false;
+            if (activeSchoolFilters.has('English-friendly') && !s.englishFriendly) return false;
+            if (activeSchoolFilters.has('Top match') && !s.topMatch) return false;
+            return true;
+          });
+        }
+
+        const listEl = document.getElementById('schoolsList');
+        listEl.innerHTML = schools.map(s => `
+          <article class="school-card">
+            <div class="school-card-main">
+              <div class="school-crest">${renderSchoolCrest(s)}</div>
+              <div>
+                <h2 class="school-name">${escapeHtml(s.name)}</h2>
+                <div class="school-meta-row">
+                  <span class="school-meta-item">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>${escapeHtml(s.district)}</span>
+                  </span>
+                  <span class="school-meta-item">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><polygon points="12 2 20 7 4 7"/></svg>
+                    <span>${escapeHtml(s.typeLabel)}</span>
+                  </span>
+                </div>
+                <p class="school-desc">${escapeHtml(s.desc)}</p>
+              </div>
+            </div>
+            <div>
+              <button type="button" class="btn-outline-card" data-school-detail="${s.id}">View school &rarr;</button>
+            </div>
+          </article>
+        `).join('');
+
+        listEl.querySelectorAll('[data-school-detail]').forEach(btn => {
+          btn.addEventListener('click', () => openSchoolModal(btn.dataset.schoolDetail));
+        });
+      }
+
+      function openSchoolModal(schoolId) {
+        const s = SCHOOLS_DATA.find(item => item.id === schoolId);
+        if (!s) return;
+        const isSaved = state.savedSchools.includes(s.id);
+
+        openModal(`
+          <div class="modal-header">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="school-crest">${renderSchoolCrest(s)}</div>
+              <div>
+                <h2 style="font-size:19px;font-weight:800;">${escapeHtml(s.name)}</h2>
+                <p style="font-size:13px;color:var(--text-secondary);margin-top:2px;">${escapeHtml(s.district)}, Hanoi &bull; ${escapeHtml(s.typeLabel)}</p>
+              </div>
+            </div>
+            <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+          </div>
+          <p style="font-size:14px;line-height:1.6;color:var(--text-secondary);">${escapeHtml(s.desc)}</p>
+          <div class="modal-section-title">Key Academic Strengths</div>
+          <div class="modal-pill-list">
+            ${s.strengths.map(st => `<span class="modal-pill">${escapeHtml(st)}</span>`).join('')}
+          </div>
+          <div class="modal-section-title">English-Friendly Tracks</div>
+          <p style="font-size:13.5px;color:var(--text-secondary);">${escapeHtml(s.englishPrograms)}</p>
+          <div class="modal-section-title">Aligned FINDuni Majors</div>
+          <p style="font-size:13.5px;color:var(--text-primary);font-weight:600;">${escapeHtml(s.alignedMajors.join(' • '))}</p>
+          <div class="modal-actions-row">
+            <button type="button" class="btn-outline-neutral" id="toggleSaveSchoolBtn">
+              ${isSaved ? 'Saved school' : 'Save school'}
+            </button>
+            <button type="button" class="btn-primary-yellow" id="schoolDoneBtn" style="padding:10px 18px;font-size:13.5px;">
+              Done
+            </button>
+          </div>
+        `);
+
+        document.getElementById('toggleSaveSchoolBtn').addEventListener('click', () => {
+          if (state.savedSchools.includes(s.id)) {
+            state.savedSchools = state.savedSchools.filter(id => id !== s.id);
+            showToast('Removed from saved schools');
+          } else {
+            state.savedSchools.push(s.id);
+            showToast('Saved ' + s.name);
+          }
+          saveState();
+          renderNavbarActions(getRouteFromHash());
+          openSchoolModal(s.id);
+        });
+        document.getElementById('schoolDoneBtn').addEventListener('click', closeModal);
+      }
+
+      /* ================= STUDENT'S FEEDBACK VIEW ================= */
+      document.getElementById('feedbackFilterPills').addEventListener('click', (e) => {
+        const pill = e.target.closest('.filter-pill');
+        if (!pill) return;
+        activeFeedbackCat = pill.dataset.fbCat;
+        feedbackPage = 1;
+        document.querySelectorAll('#feedbackFilterPills .filter-pill').forEach(p => {
+          p.classList.toggle('active', p.dataset.fbCat === activeFeedbackCat);
+        });
+        renderFeedback();
+      });
+
+      document.getElementById('openReviewModalBtn').addEventListener('click', openReviewModal);
+
+      function renderAvatarSvg(r) {
+        return `
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="20" fill="${r.avatarBg || '#EAE7FD'}"/>
+            <path d="M9 36C10.5 29.5 14.8 27 20 27C25.2 27 29.5 29.5 31 36" fill="${r.avatarShirt || '#6C53E6'}"/>
+            <circle cx="20" cy="17" r="7" fill="${r.avatarSkin || '#F5C9B2'}"/>
+            <path d="M13 16.5C13 11.8 16.2 9 20.2 9C24.2 9 27 11.8 27 16.5C25.2 13.5 22.8 12.8 20 12.8C17.2 12.8 14.8 13.5 13 16.5Z" fill="${r.avatarHair || '#242738'}"/>
+          </svg>
+        `;
+      }
+
+      function renderFeedback() {
+        const allReviews = [...state.customReviews, ...DEFAULT_REVIEWS];
+        const filtered = activeFeedbackCat === 'All feedbacks'
+          ? allReviews
+          : allReviews.filter(r => r.tags.includes(activeFeedbackCat));
+
+        const perPage = 3;
+        const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+        if (feedbackPage > totalPages) feedbackPage = 1;
+
+        const slice = filtered.slice((feedbackPage - 1) * perPage, feedbackPage * perPage);
+
+        // Update dynamic metrics if user added custom reviews
+        if (state.customReviews.length > 0) {
+          const avg = (allReviews.reduce((acc, r) => acc + parseFloat(r.rating), 0) / allReviews.length).toFixed(1);
+          document.getElementById('avgRatingText').textContent = avg;
+          document.getElementById('totalReviewsSub').textContent = `(${100 + state.customReviews.length}+ reviews)`;
+          document.getElementById('feedbackCountVal').textContent = `${50 + state.customReviews.length}+`;
+        }
+
+        document.getElementById('reviewsGrid').innerHTML = slice.map(r => `
+          <article class="review-card">
+            <div class="review-card-top">
+              <div class="review-author-wrap">
+                <div class="review-avatar">${renderAvatarSvg(r)}</div>
+                <div>
+                  <div class="review-name">${escapeHtml(r.name)}</div>
+                  <div class="review-uni">${escapeHtml(r.uni)}</div>
+                </div>
+              </div>
+              <div class="review-rating-pill">
+                <span>${escapeHtml(r.rating)}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5CA43"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+            </div>
+            <p class="review-quote">${escapeHtml(r.quote)}</p>
+            <div class="review-tags">
+              ${r.tags.map(t => `<span class="review-tag">${escapeHtml(t)}</span>`).join('')}
+            </div>
+          </article>
+        `).join('');
+
+        // Pagination matching mockup (< 1 2 3 ... 10 >)
+        const pagEl = document.getElementById('feedbackPagination');
+        let pagHtml = `<button type="button" class="page-btn" data-page="${feedbackPage - 1}" ${feedbackPage === 1 ? 'disabled' : ''} aria-label="Previous page">&lsaquo;</button>`;
+        for (let i = 1; i <= Math.min(3, totalPages); i++) {
+          pagHtml += `<button type="button" class="page-btn ${feedbackPage === i ? 'active' : ''}" data-page="${i}">${i}</button>`;
+        }
+        if (totalPages >= 3) {
+          pagHtml += `<span class="page-dots">...</span>`;
+          pagHtml += `<button type="button" class="page-btn" data-page="${totalPages}" title="Last available page">10</button>`;
+        }
+        pagHtml += `<button type="button" class="page-btn" data-page="${feedbackPage + 1}" ${feedbackPage >= totalPages ? 'disabled' : ''} aria-label="Next page">&rsaquo;</button>`;
+        pagEl.innerHTML = pagHtml;
+
+        pagEl.querySelectorAll('[data-page]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = Number(btn.dataset.page);
+            if (target >= 1 && target <= totalPages) {
+              feedbackPage = target;
+              renderFeedback();
+            }
+          });
+        });
+      }
+
+      function openReviewModal() {
+        let selectedRating = 5;
+        openModal(`
+          <div class="modal-header">
+            <div>
+              <h2 style="font-size:20px;font-weight:800;">Write a review</h2>
+              <p style="font-size:13px;color:var(--text-secondary);margin-top:3px;">Share how FINDuni helped you explore majors or schools.</p>
+            </div>
+            <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+          </div>
+          <form id="reviewSubmitForm">
+            <div class="form-group">
+              <label class="form-label">Your rating</label>
+              <div class="star-picker" id="starPicker">
+                ${[1, 2, 3, 4, 5].map(n => `
+                  <button type="button" class="star-pick-btn active" data-star="${n}" aria-label="${n} stars">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="revName">Your name</label>
+              <input class="form-input-plain" id="revName" type="text" value="${escapeHtml(state.isLoggedIn ? state.userName : '')}" placeholder="e.g. Tran Minh" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="revUni">School / University</label>
+              <input class="form-input-plain" id="revUni" type="text" placeholder="e.g. Foreign Trade University" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="revCategory">Feature reviewed</label>
+              <select class="form-input-plain" id="revCategory">
+                <option value="Personality test">Personality test</option>
+                <option value="Major suggestions">Major suggestions</option>
+                <option value="School recommendations">School recommendations</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="revComment">Your feedback</label>
+              <textarea class="form-textarea" id="revComment" placeholder="Tell students about your experience..." required></textarea>
+            </div>
+            <button type="submit" class="btn-full-yellow">Publish review</button>
+          </form>
+        `);
+
+        const picker = document.getElementById('starPicker');
+        picker.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-star]');
+          if (!btn) return;
+          selectedRating = Number(btn.dataset.star);
+          picker.querySelectorAll('[data-star]').forEach(s => {
+            s.classList.toggle('active', Number(s.dataset.star) <= selectedRating);
+          });
+        });
+
+        document.getElementById('reviewSubmitForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const newRev = {
+            id: 'rev-custom-' + Date.now(),
+            name: document.getElementById('revName').value.trim(),
+            uni: document.getElementById('revUni').value.trim(),
+            rating: selectedRating.toFixed(1),
+            quote: document.getElementById('revComment').value.trim().replace(/^"|"$/g, ''),
+            tags: [document.getElementById('revCategory').value],
+            avatarBg: '#EAE7FD',
+            avatarHair: '#242738',
+            avatarSkin: '#F5C9B2',
+            avatarShirt: '#6C53E6'
+          };
+          state.customReviews.unshift(newRev);
+          saveState();
+          feedbackPage = 1;
+          closeModal();
+          renderFeedback();
+          showToast('Thank you! Your review has been published.');
+        });
+      }
+
+      /* ================= BLOG VIEW ================= */
+      function renderBlog() {
+        const grid = document.getElementById('blogGrid');
+        grid.innerHTML = BLOG_ARTICLES.map(a => `
+          <article class="blog-card">
+            <div>
+              <span class="blog-tag">${escapeHtml(a.tag)} &bull; ${escapeHtml(a.readTime)}</span>
+              <h2 class="blog-title">${escapeHtml(a.title)}</h2>
+              <p class="blog-excerpt">${escapeHtml(a.excerpt)}</p>
+            </div>
+            <div>
+              <button type="button" class="btn-outline-neutral" data-read-article="${a.id}">Read guide &rarr;</button>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('[data-read-article]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const art = BLOG_ARTICLES.find(x => x.id === btn.dataset.readArticle);
+            if (!art) return;
+            openModal(`
+              <div class="modal-header">
+                <div>
+                  <span class="blog-tag">${escapeHtml(art.tag)} &bull; ${escapeHtml(art.readTime)}</span>
+                  <h2 style="font-size:20px;font-weight:800;line-height:1.3;">${escapeHtml(art.title)}</h2>
+                </div>
+                <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+              </div>
+              <p style="font-size:14.5px;line-height:1.7;color:var(--text-secondary);">${escapeHtml(art.body)}</p>
+              <div class="modal-actions-row">
+                <button type="button" class="btn-outline-neutral" data-close-modal>Close</button>
+                <button type="button" class="btn-primary-yellow" id="blogTakeTestBtn" style="padding:10px 18px;font-size:13.5px;">Take personality test &rarr;</button>
+              </div>
+            `);
+            document.getElementById('blogTakeTestBtn').addEventListener('click', () => {
+              closeModal();
+              navigate('test');
+            });
+          });
+        });
+      }
+
+      /* ================= MODAL & HELPERS ================= */
+      const backdrop = document.getElementById('appModalBackdrop');
+      const modalPanel = document.getElementById('appModalPanel');
+
+      function openModal(html) {
+        modalPanel.innerHTML = html;
+        backdrop.classList.add('open');
+      }
+
+      function closeModal() {
+        backdrop.classList.remove('open');
+      }
+
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop || e.target.closest('[data-close-modal]')) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal();
+          const dd = document.getElementById('userDropdown');
+          if (dd) dd.classList.remove('open');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const navBtn = e.target.closest('[data-nav]');
+        if (navBtn) {
+          e.preventDefault();
+          navigate(navBtn.dataset.nav);
+          return;
+        }
+        const dd = document.getElementById('userDropdown');
+        if (dd && !e.target.closest('.user-pill-wrap')) {
+          dd.classList.remove('open');
+        }
+      });
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileDrawer').classList.toggle('open');
+      });
+
+      window.addEventListener('hashchange', () => {
+        renderRoute(getRouteFromHash());
+      });
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toastMsg');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function capitalize(str) {
+        if (!str) return '';
+        return str.charAt(0).toUpperCase() + str.slice(1);
+      }
+
+      /* ================= INIT ================= */
+      renderRoute(getRouteFromHash());
+    })();
+  </script>
+</body>
+</html>
